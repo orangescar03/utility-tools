@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 
-<meta name="description" content="Free percentage calculator. Calculate percentages, percentage changes, increases, decreases, and find what percentage one number is of another.">
+<meta name="description" content="Free percentage calculator. Find X% of a number, what percentage one number is of another, and percentage increase or decrease, with step-by-step working. Hinglish examples included.">
 
 <meta name="google-site-verification" content="QxPjoJB8AlcNWDkujc1nF5abSkH8GgDbswVTqJ_wzo0">
 
@@ -202,6 +202,24 @@ button:hover{
   display:none;
 }
 
+.steps{
+  margin-top:10px;
+  padding-top:10px;
+  border-top:1px solid #bfdbfe;
+  text-align:left;
+  color:var(--muted);
+  font-size:14px;
+  font-weight:400;
+  line-height:1.8;
+  overflow-wrap:anywhere;
+}
+
+.steps b{
+  display:block;
+  color:var(--text);
+  font-weight:700;
+}
+
 /* CONTENT */
 
 .content{
@@ -240,6 +258,7 @@ button:hover{
   margin:14px 0;
   font-weight:700;
   text-align:center;
+  overflow-wrap:anywhere;
 }
 
 /* FAQ */
@@ -269,6 +288,8 @@ button:hover{
 .faq button span:last-child{
   color:var(--muted);
   font-size:20px;
+  flex-shrink:0;
+  margin-left:15px;
 }
 
 .answer{
@@ -416,7 +437,8 @@ footer{
     <h1>Percentage Calculator</h1>
 
     <p>
-      Calculate percentages, percentage changes, increases, and decreases quickly and easily.
+      Calculate percentages, percentage changes, increases, and decreases quickly,
+      with the working shown step by step.
     </p>
 
   </div>
@@ -623,19 +645,73 @@ footer{
     <h3>What is 15% of 200?</h3>
 
     <p>
-      15 ÷ 100 × 200 = <strong>30</strong>
+      15 ÷ 100 = 0.15, then 0.15 × 200 = <strong>30</strong>
+    </p>
+
+    <h3>What is 40% of 150?</h3>
+
+    <p>
+      40 ÷ 100 = 0.4, then 0.4 × 150 = <strong>60</strong>
     </p>
 
     <h3>50 is what percentage of 200?</h3>
 
     <p>
-      50 ÷ 200 × 100 = <strong>25%</strong>
+      50 ÷ 200 = 0.25, then 0.25 × 100 = <strong>25%</strong>
     </p>
 
     <h3>A price increases from 100 to 120. What is the percentage increase?</h3>
 
     <p>
-      (120 − 100) ÷ 100 × 100 = <strong>20%</strong>
+      (120 − 100) ÷ 100 = 0.2, then 0.2 × 100 = <strong>20% increase</strong>
+    </p>
+
+    <h3>A price falls from 500 to 400. What is the percentage decrease?</h3>
+
+    <p>
+      (400 − 500) ÷ 500 = −0.2, so the price fell by <strong>20%</strong>
+    </p>
+
+  </div>
+
+
+  <!-- HINGLISH -->
+
+  <div class="content-section">
+
+    <h2>Percentage kaise nikaale (Hinglish mein)</h2>
+
+    <p>
+      Percentage ka matlab hai "per sau". Kisi number ka percentage nikalne ke
+      liye percentage ko 100 se divide karo, phir number se multiply karo.
+    </p>
+
+    <h3>150 ka 40 percent kitna hota hai?</h3>
+
+    <p>
+      40 ÷ 100 = 0.4, aur 0.4 × 150 = <strong>60</strong>. Yani 150 ka 40% = 60.
+    </p>
+
+    <h3>200 ka 15 percent kitna hoga?</h3>
+
+    <p>
+      15 ÷ 100 = 0.15, aur 0.15 × 200 = <strong>30</strong>. Yani 200 ka 15% = 30.
+    </p>
+
+    <h3>200 mein 50 kitne percent hai?</h3>
+
+    <p>
+      50 ÷ 200 = 0.25, aur 0.25 × 100 = <strong>25%</strong>. Yani 200 mein 50 ka 25% hota hai.
+    </p>
+
+    <h3>Price 100 se 120 ho gayi, kitna percent badha?</h3>
+
+    <p>
+      (120 − 100) ÷ 100 × 100 = <strong>20%</strong> badha.
+    </p>
+
+    <p>
+      Upar ke calculator mein bas numbers daalo aur Calculate dabao. Working niche dikh jayegi.
     </p>
 
   </div>
@@ -692,6 +768,21 @@ footer{
     <div class="faq">
 
       <button onclick="toggleFaq(this)">
+        <span>How do I increase or decrease a number by a percentage?</span>
+        <span>+</span>
+      </button>
+
+      <div class="answer">
+        Work out the percentage of the number, then add it for an increase or
+        subtract it for a decrease. For example, 200 increased by 15% is
+        200 + 30 = 230, and 200 decreased by 15% is 200 − 30 = 170.
+      </div>
+
+    </div>
+
+    <div class="faq">
+
+      <button onclick="toggleFaq(this)">
         <span>Can a percentage change be negative?</span>
         <span>+</span>
       </button>
@@ -723,7 +814,7 @@ footer{
       </a>
 
       <a href="../tip-calculator/">
-        Tip Calculator
+        Bill Splitter
       </a>
 
     </div>
@@ -770,80 +861,100 @@ function formatNumber(number){
 }
 
 
+// An empty field is treated as missing, not as 0
+function readNumber(id){
+  const value = document.getElementById(id).value;
+
+  if(value === ""){
+    return NaN;
+  }
+
+  return Number(value);
+}
+
+
+function showResult(id, main, steps){
+  document.getElementById(id).innerHTML =
+    main +
+    (steps
+      ? "<div class=\"steps\"><b>Working</b>" + steps.join("<br>") + "</div>"
+      : "");
+}
+
+
 function calc1(){
 
-  const p = Number(document.getElementById("p1").value);
-  const y = Number(document.getElementById("y1").value);
-
-  const result = document.getElementById("r1");
+  const p = readNumber("p1");
+  const y = readNumber("y1");
 
   if(!Number.isFinite(p) || !Number.isFinite(y)){
-    result.textContent = "Enter both values.";
+    showResult("r1", "Enter both values.");
     return;
   }
 
-  const answer = (p / 100) * y;
+  const factor = p / 100;
+  const answer = factor * y;
 
-  result.textContent =
-    formatNumber(p) + "% of " +
-    formatNumber(y) +
-    " = " +
-    formatNumber(answer);
+  showResult(
+    "r1",
+    formatNumber(p) + "% of " + formatNumber(y) + " = " + formatNumber(answer),
+    [
+      "Step 1: " + formatNumber(p) + " ÷ 100 = " + formatNumber(factor),
+      "Step 2: " + formatNumber(factor) + " × " + formatNumber(y) + " = " + formatNumber(answer)
+    ]
+  );
 
 }
 
 
 function calc2(){
 
-  const x = Number(document.getElementById("x2").value);
-  const y = Number(document.getElementById("y2").value);
+  const x = readNumber("x2");
+  const y = readNumber("y2");
 
-  const result = document.getElementById("r2");
-
-  if(!Number.isFinite(x) || !Number.isFinite(y) || y === 0){
-    result.textContent =
-      y === 0
-      ? "The total cannot be zero."
-      : "Enter both values.";
-
+  if(!Number.isFinite(x) || !Number.isFinite(y)){
+    showResult("r2", "Enter both values.");
     return;
   }
 
-  const answer = (x / y) * 100;
+  if(y === 0){
+    showResult("r2", "The total cannot be zero.");
+    return;
+  }
 
-  result.textContent =
-    formatNumber(x) +
-    " is " +
-    formatNumber(answer) +
-    "% of " +
-    formatNumber(y);
+  const ratio = x / y;
+  const answer = ratio * 100;
+
+  showResult(
+    "r2",
+    formatNumber(x) + " is " + formatNumber(answer) + "% of " + formatNumber(y),
+    [
+      "Step 1: " + formatNumber(x) + " ÷ " + formatNumber(y) + " = " + formatNumber(ratio),
+      "Step 2: " + formatNumber(ratio) + " × 100 = " + formatNumber(answer) + "%"
+    ]
+  );
 
 }
 
 
 function calc3(){
 
-  const oldValue = Number(document.getElementById("old3").value);
-  const newValue = Number(document.getElementById("new3").value);
+  const oldValue = readNumber("old3");
+  const newValue = readNumber("new3");
 
-  const result = document.getElementById("r3");
-
-  if(
-    !Number.isFinite(oldValue) ||
-    !Number.isFinite(newValue) ||
-    oldValue === 0
-  ){
-
-    result.textContent =
-      oldValue === 0
-      ? "The original value cannot be zero."
-      : "Enter both values.";
-
+  if(!Number.isFinite(oldValue) || !Number.isFinite(newValue)){
+    showResult("r3", "Enter both values.");
     return;
   }
 
-  const change =
-    ((newValue - oldValue) / Math.abs(oldValue)) * 100;
+  if(oldValue === 0){
+    showResult("r3", "The original value cannot be zero.");
+    return;
+  }
+
+  const difference = newValue - oldValue;
+  const ratio = difference / Math.abs(oldValue);
+  const change = ratio * 100;
 
   const direction =
     change > 0
@@ -852,12 +963,19 @@ function calc3(){
     ? "decrease"
     : "no change";
 
-  result.textContent =
-    "Percentage " +
-    direction +
-    ": " +
-    formatNumber(Math.abs(change)) +
-    "%";
+  showResult(
+    "r3",
+    direction === "no change"
+      ? "No change: 0%"
+      : "Percentage " + direction + ": " + formatNumber(Math.abs(change)) + "%",
+    [
+      "Step 1: Difference = " + formatNumber(newValue) + " − " +
+        formatNumber(oldValue) + " = " + formatNumber(difference),
+      "Step 2: " + formatNumber(difference) + " ÷ " +
+        formatNumber(Math.abs(oldValue)) + " = " + formatNumber(ratio),
+      "Step 3: " + formatNumber(ratio) + " × 100 = " + formatNumber(change) + "%"
+    ]
+  );
 
 }
 
