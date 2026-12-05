@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta name="description" content="Free date difference calculator. Calculate the exact time between two dates in years, months and days, plus the total number of days.">
+<meta name="description" content="Free date difference calculator. Find the days between two dates, plus the exact time in years, months and days, with step-by-step working.">
 
 <title>Date Difference Calculator – Calculate Days Between Two Dates</title>
 
@@ -97,7 +97,7 @@ label{
   margin-bottom:9px;
 }
 
-input{
+input[type="date"]{
   width:100%;
   padding:15px;
   border:1px solid #ccd4e0;
@@ -105,11 +105,28 @@ input{
   font-size:17px;
   margin-bottom:20px;
   background:#fff;
+  font-family:inherit;
 }
 
 input:focus{
   outline:2px solid #b9d0ff;
   outline-offset:1px;
+}
+
+.check{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:600;
+  margin:0 0 20px;
+  cursor:pointer;
+}
+
+.check input{
+  width:20px;
+  height:20px;
+  margin:0;
+  flex-shrink:0;
 }
 
 button{
@@ -150,6 +167,23 @@ button:hover{
   line-height:1.8;
 }
 
+.steps{
+  margin-top:14px;
+  padding-top:14px;
+  border-top:1px solid #c9dbfb;
+  text-align:left;
+  color:var(--muted);
+  font-size:15px;
+  line-height:1.8;
+  overflow-wrap:anywhere;
+}
+
+.steps b{
+  display:block;
+  color:var(--text);
+  margin-bottom:2px;
+}
+
 .info{
   max-width:850px;
   margin:0 auto 30px;
@@ -173,9 +207,32 @@ button:hover{
   line-height:1.7;
 }
 
+.example{
+  padding:14px 0;
+  border-top:1px solid var(--border);
+}
+
+.example:first-of-type{
+  border-top:0;
+}
+
+.example strong{
+  display:block;
+  margin-bottom:4px;
+}
+
+.example p{
+  margin:0 0 6px;
+}
+
+.example .answer-line{
+  color:var(--text);
+  font-weight:700;
+}
+
 .faq{
   max-width:850px;
-  margin:0 auto 70px;
+  margin:0 auto 30px;
   background:#fff;
   border:1px solid var(--border);
   border-radius:18px;
@@ -207,12 +264,58 @@ button:hover{
   margin:12px 0 0;
 }
 
+.related-box{
+  max-width:850px;
+  margin:0 auto 70px;
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:30px;
+}
+
+.related-box h2{
+  margin-top:0;
+}
+
+.related{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+
+.related a{
+  background:var(--blue-light);
+  color:var(--blue);
+  padding:14px;
+  border-radius:11px;
+  text-align:center;
+  font-size:15px;
+  font-weight:700;
+}
+
+.related a:hover{
+  background:#dbeafe;
+}
+
 footer{
   background:#fff;
   border-top:1px solid var(--border);
   padding:30px;
   text-align:center;
   color:var(--muted);
+}
+
+.links{
+  display:flex;
+  justify-content:center;
+  gap:18px;
+  flex-wrap:wrap;
+  margin-top:10px;
+  font-size:14px;
+}
+
+.links a:hover{
+  color:var(--blue);
 }
 
 @media(max-width:700px){
@@ -227,9 +330,14 @@ footer{
   }
 
   .info,
-  .faq{
+  .faq,
+  .related-box{
     margin-left:15px;
     margin-right:15px;
+  }
+
+  .related{
+    grid-template-columns:1fr;
   }
 }
 </style>
@@ -248,7 +356,7 @@ footer{
 
 <section class="hero">
   <h1>Date Difference Calculator</h1>
-  <p>Calculate the exact difference between two dates in years, months and days, plus the total number of days.</p>
+  <p>Find the days between two dates, plus the exact difference in years, months and days, with the working shown step by step.</p>
 </section>
 
 <div class="calculator">
@@ -266,6 +374,11 @@ footer{
     type="date"
     id="endDate"
   >
+
+  <label class="check" for="includeEnd">
+    <input type="checkbox" id="includeEnd">
+    Include the end date in the count (+1 day)
+  </label>
 
   <button onclick="calculateDifference()" type="button">
     Calculate Difference
@@ -294,6 +407,15 @@ footer{
     the calculator automatically calculates the difference between them.
   </p>
 
+  <h3>How to calculate the days between two dates</h3>
+
+  <p>
+    Count the full years and months from the start date first, then count
+    the remaining days. For the total number of days, count every day from
+    the start date up to the end date. A normal year has 365 days and a
+    leap year has 366.
+  </p>
+
   <h3>What is the difference between calendar time and total days?</h3>
 
   <p>
@@ -302,6 +424,36 @@ footer{
     days between the two dates. Because months have different lengths,
     these two ways of expressing a date difference are not interchangeable.
   </p>
+
+</section>
+
+<section class="info">
+
+  <h2>Date difference examples</h2>
+
+  <div class="example">
+    <strong>1 January 2026 to 5 December 2026</strong>
+    <p>From 1 January to 1 December is 11 months, and 1 December to 5 December is 4 more days.</p>
+    <p class="answer-line">Difference: 0 years, 11 months, 4 days (338 days)</p>
+  </div>
+
+  <div class="example">
+    <strong>10 March 2026 to 25 June 2026</strong>
+    <p>From 10 March to 10 June is 3 months, and 10 June to 25 June is 15 more days. Counting the days: 21 + 30 + 31 + 25 = 107.</p>
+    <p class="answer-line">Difference: 0 years, 3 months, 15 days (107 days)</p>
+  </div>
+
+  <div class="example">
+    <strong>1 January 2024 to 1 January 2025 (a leap year)</strong>
+    <p>This is exactly one calendar year, but 2024 has a 29 February, so the total is one day more than a normal year.</p>
+    <p class="answer-line">Difference: 1 year, 0 months, 0 days (366 days)</p>
+  </div>
+
+  <div class="example">
+    <strong>1 January to 31 January, including the end date</strong>
+    <p>The difference is 30 days. If you also count the end date, as people often do for stays, leave periods or deadlines, the total is 31 days.</p>
+    <p class="answer-line">Difference: 30 days, or 31 days with the end date included</p>
+  </div>
 
 </section>
 
@@ -316,6 +468,24 @@ footer{
       <strong>Calculate Difference</strong>. The calculator will show the
       difference in years, months and days along with the total number of
       days.
+    </p>
+  </details>
+
+  <details>
+    <summary>How many days are there between two dates?</summary>
+    <p>
+      Enter both dates and the calculator shows the total number of days
+      between them, as well as the same period in weeks and days. For
+      example, 1 January 2026 to 5 December 2026 is 338 days.
+    </p>
+  </details>
+
+  <details>
+    <summary>Are the start and end dates included in the calculation?</summary>
+    <p>
+      By default the calculator measures the elapsed difference, so two
+      consecutive dates are one day apart. To count both the start and end
+      dates, tick "Include the end date in the count" and one day is added.
     </p>
   </details>
 
@@ -337,23 +507,6 @@ footer{
   </details>
 
   <details>
-    <summary>Can I calculate the number of days between two dates?</summary>
-    <p>
-      Yes. The result includes the total number of days between the selected
-      dates in addition to the calendar difference in years, months and days.
-    </p>
-  </details>
-
-  <details>
-    <summary>Are the start and end dates included in the calculation?</summary>
-    <p>
-      The total-day calculation measures the elapsed calendar-day difference
-      between the two dates. For example, two consecutive dates have a
-      difference of one day.
-    </p>
-  </details>
-
-  <details>
     <summary>Can I use this calculator for dates in the past or future?</summary>
     <p>
       Yes. You can select dates in the past or future. The calculator simply
@@ -363,10 +516,28 @@ footer{
 
 </section>
 
+<section class="related-box">
+
+  <h2>Related calculators</h2>
+
+  <div class="related">
+    <a href="../age-calculator/">Age Calculator</a>
+    <a href="../percentage-calculator/">Percentage Calculator</a>
+    <a href="../discount-calculator/">Discount Calculator</a>
+  </div>
+
+</section>
+
 </main>
 
 <footer>
-  © 2026 UtilityTools
+  <div>© 2026 UtilityTools</div>
+  <div class="links">
+    <a href="../about/">About</a>
+    <a href="../privacy-policy/">Privacy</a>
+    <a href="../terms/">Terms</a>
+    <a href="../contact/">Contact</a>
+  </div>
 </footer>
 
 <script>
@@ -388,10 +559,23 @@ function parseDate(id){
   );
 }
 
+function formatDate(date){
+  return date.toLocaleDateString("en-GB",{
+    day:"numeric",
+    month:"long",
+    year:"numeric"
+  });
+}
+
+function plural(number, word){
+  return number + " " + word + (number === 1 ? "" : "s");
+}
+
 function calculateDifference(){
 
   let start = parseDate("startDate");
   let end = parseDate("endDate");
+  const includeEnd = document.getElementById("includeEnd").checked;
 
   const result = document.getElementById("result");
 
@@ -404,17 +588,31 @@ function calculateDifference(){
     return;
   }
 
+  let swapped = false;
+
   if(start > end){
 
     const temp = start;
     start = end;
     end = temp;
+    swapped = true;
 
   }
 
-  const totalDays = Math.round(
-    (end - start) / (1000 * 60 * 60 * 24)
-  );
+  const shownEnd = end;
+
+  // Including the end date means counting one extra day
+  if(includeEnd){
+    end = new Date(
+      end.getFullYear(),
+      end.getMonth(),
+      end.getDate() + 1
+    );
+  }
+
+  const DAY = 1000 * 60 * 60 * 24;
+
+  const totalDays = Math.round((end - start) / DAY);
 
   let years = end.getFullYear() - start.getFullYear();
   let months = end.getMonth() - start.getMonth();
@@ -441,17 +639,38 @@ function calculateDifference(){
 
   }
 
+  const totalWeeks = Math.floor(totalDays / 7);
+  const extraDays = totalDays % 7;
+  const totalMonths = years * 12 + months;
+
   result.innerHTML =
     "<strong>" +
-    years + " years, " +
-    months + " months, " +
-    days + " days" +
+    plural(years, "year") + ", " +
+    plural(months, "month") + ", " +
+    plural(days, "day") +
     "</strong>" +
     "<span>" +
     "Total difference: " +
     totalDays.toLocaleString() +
-    " days" +
-    "</span>";
+    (totalDays === 1 ? " day" : " days") + "<br>" +
+    "That is " + totalWeeks.toLocaleString() +
+    (totalWeeks === 1 ? " week" : " weeks") + " and " +
+    plural(extraDays, "day") +
+    " (" + totalMonths.toLocaleString() +
+    (totalMonths === 1 ? " month" : " months") + " in total)" +
+    "</span>" +
+    "<div class=\"steps\">" +
+      "<b>Working</b>" +
+      "From: " + formatDate(start) + "<br>" +
+      "To: " + formatDate(shownEnd) +
+      (includeEnd ? " (end date included)" : "") + "<br>" +
+      (swapped ? "The dates were entered in reverse order, so they were switched.<br>" : "") +
+      "Step 1: Full years and months = " +
+      plural(years, "year") + " and " + plural(months, "month") + "<br>" +
+      "Step 2: Remaining days = " + plural(days, "day") + "<br>" +
+      "Step 3: Counting every day from start to end gives " +
+      totalDays.toLocaleString() + (totalDays === 1 ? " day" : " days") +
+    "</div>";
 }
 
 </script>
