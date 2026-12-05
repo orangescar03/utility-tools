@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 
-<meta name="description" content="Free age calculator. Calculate your exact age in years, months and days from your date of birth.">
+<meta name="description" content="Free age calculator. Calculate your exact age in years, months and days from your date of birth, plus total days lived and days until your next birthday.">
 
 <meta name="google-site-verification" content="QxPjoJB8AlcNWDkujc1nF5abSkH8GgDbswVTqJ_wzo0">
 
@@ -22,7 +22,6 @@
 }
 
 *{box-sizing:border-box}
-
 html{scroll-behavior:smooth}
 
 body{
@@ -33,84 +32,23 @@ body{
   line-height:1.6;
 }
 
-a{
-  text-decoration:none;
-  color:inherit;
-}
-
-.wrap{
-  width:calc(100% - 24px);
-  max-width:900px;
-  margin:auto;
-}
+a{text-decoration:none;color:inherit}
+.wrap{width:calc(100% - 24px);max-width:900px;margin:auto}
 
 /* HEADER */
-
-header{
-  background:#fff;
-  border-bottom:1px solid var(--line);
-  position:sticky;
-  top:0;
-  z-index:10;
-}
-
-.nav{
-  min-height:64px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:20px;
-}
-
-.logo{
-  font-size:19px;
-  font-weight:800;
-}
-
-.logo span{
-  color:var(--blue);
-}
-
-.back{
-  color:var(--muted);
-  font-size:14px;
-  font-weight:600;
-}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.nav{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:19px;font-weight:800}
+.logo span{color:var(--blue)}
+.back{color:var(--muted);font-size:14px;font-weight:600}
 
 /* HERO */
-
-.hero{
-  text-align:center;
-  padding:48px 0 30px;
-}
-
-.tag{
-  display:inline-block;
-  background:var(--blue-light);
-  color:var(--blue);
-  padding:6px 12px;
-  border-radius:999px;
-  font-size:13px;
-  font-weight:700;
-  margin-bottom:16px;
-}
-
-h1{
-  margin:0 auto 12px;
-  font-size:clamp(34px,6vw,52px);
-  line-height:1.08;
-  letter-spacing:-2px;
-}
-
-.hero p{
-  max-width:680px;
-  margin:0 auto;
-  color:var(--muted);
-  font-size:17px;
-}
+.hero{text-align:center;padding:48px 0 30px}
+.tag{display:inline-block;background:var(--blue-light);color:var(--blue);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;margin-bottom:16px}
+h1{margin:0 auto 12px;font-size:clamp(34px,6vw,52px);line-height:1.08;letter-spacing:-2px}
+.hero p{max-width:680px;margin:0 auto;color:var(--muted);font-size:17px}
 
 /* CALCULATOR */
-
 .calculator{
   background:var(--card);
   border:1px solid var(--line);
@@ -120,12 +58,7 @@ h1{
   box-shadow:0 4px 20px rgba(16,24,40,.04);
 }
 
-label{
-  display:block;
-  margin-bottom:7px;
-  font-size:14px;
-  font-weight:700;
-}
+label{display:block;margin-bottom:7px;font-size:14px;font-weight:700}
 
 input{
   width:100%;
@@ -136,13 +69,13 @@ input{
   border-radius:10px;
   background:#fff;
   font-size:16px;
+  font-family:inherit;
   outline:none;
 }
 
-input:focus{
-  border-color:var(--blue);
-  box-shadow:0 0 0 3px rgba(37,99,235,.10);
-}
+input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.10)}
+
+.hint{margin:-10px 0 16px;color:var(--muted);font-size:13px}
 
 .calculate{
   width:100%;
@@ -156,37 +89,27 @@ input:focus{
   cursor:pointer;
 }
 
-.calculate:hover{
-  opacity:.94;
-}
+.calculate:hover{opacity:.94}
 
-.result{
-  margin-top:15px;
-  padding:17px;
-  border-radius:11px;
-  background:var(--blue-light);
-  color:var(--text);
-  text-align:center;
-}
+.result{margin-top:15px;padding:17px;border-radius:11px;background:var(--blue-light);color:var(--text);text-align:center}
+.result strong{display:block;font-size:24px;margin-bottom:4px}
+.result span{display:block;color:var(--muted);font-size:14px;line-height:1.8}
 
-.result strong{
-  display:block;
-  font-size:24px;
-  margin-bottom:4px;
-}
-
-.result span{
-  display:block;
+.steps{
+  margin-top:12px;
+  padding-top:12px;
+  border-top:1px solid #bfdbfe;
+  text-align:left;
   color:var(--muted);
   font-size:14px;
   line-height:1.8;
+  overflow-wrap:anywhere;
 }
+
+.steps b{display:block;color:var(--text);margin-bottom:2px}
 
 /* CONTENT */
-
-.content{
-  padding-bottom:45px;
-}
+.content{padding-bottom:45px}
 
 .content-section{
   background:#fff;
@@ -196,21 +119,9 @@ input:focus{
   margin-bottom:16px;
 }
 
-.content-section h2{
-  margin:0 0 12px;
-  font-size:24px;
-  letter-spacing:-.5px;
-}
-
-.content-section h3{
-  margin:22px 0 7px;
-  font-size:18px;
-}
-
-.content-section p{
-  margin:0 0 13px;
-  color:#475467;
-}
+.content-section h2{margin:0 0 12px;font-size:24px;letter-spacing:-.5px}
+.content-section h3{margin:22px 0 7px;font-size:18px}
+.content-section p{margin:0 0 13px;color:#475467}
 
 .formula{
   padding:14px;
@@ -224,30 +135,15 @@ input:focus{
 }
 
 /* EXAMPLES */
-
-.example{
-  padding:14px 0;
-  border-top:1px solid var(--line);
-}
-
-.example:first-of-type{
-  border-top:0;
-}
-
-.example strong{
-  display:block;
-  margin-bottom:4px;
-}
+.example{padding:14px 0;border-top:1px solid var(--line)}
+.example:first-of-type{border-top:0}
+.example strong{display:block;margin-bottom:4px}
+.example p{margin:0 0 6px}
+.example .answer-line{color:var(--text);font-weight:600}
 
 /* FAQ */
-
-.faq{
-  border-top:1px solid var(--line);
-}
-
-.faq:first-of-type{
-  border-top:0;
-}
+.faq{border-top:1px solid var(--line)}
+.faq:first-of-type{border-top:0}
 
 .faq button{
   width:100%;
@@ -267,109 +163,30 @@ input:focus{
   cursor:pointer;
 }
 
-.faq button span:last-child{
-  color:var(--muted);
-  font-size:19px;
-  flex-shrink:0;
-  margin-left:15px;
-}
-
-.answer{
-  display:none;
-  padding:0 0 16px;
-  color:var(--muted);
-  font-size:14px;
-}
-
-.faq.open .answer{
-  display:block;
-}
+.faq button span:last-child{color:var(--muted);font-size:19px;flex-shrink:0;margin-left:15px}
+.answer{display:none;padding:0 0 16px;color:var(--muted);font-size:14px}
+.faq.open .answer{display:block}
 
 /* RELATED */
-
-.related{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:12px;
-}
-
-.related a{
-  background:var(--blue-light);
-  color:var(--blue);
-  padding:14px;
-  border-radius:11px;
-  text-align:center;
-  font-size:14px;
-  font-weight:700;
-}
-
-.related a:hover{
-  background:#dbeafe;
-}
+.related{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.related a{background:var(--blue-light);color:var(--blue);padding:14px;border-radius:11px;text-align:center;font-size:14px;font-weight:700}
+.related a:hover{background:#dbeafe}
 
 /* FOOTER */
-
-footer{
-  background:#fff;
-  border-top:1px solid var(--line);
-  padding:28px 0;
-  color:var(--muted);
-  font-size:13px;
-}
-
-.foot{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:20px;
-  flex-wrap:wrap;
-}
-
-.links{
-  display:flex;
-  gap:18px;
-  flex-wrap:wrap;
-}
-
-.links a:hover{
-  color:var(--blue);
-}
+footer{background:#fff;border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.links{display:flex;gap:18px;flex-wrap:wrap}
+.links a:hover{color:var(--blue)}
 
 /* MOBILE */
-
 @media(max-width:700px){
-
-  .hero{
-    padding:40px 0 25px;
-  }
-
-  h1{
-    font-size:36px;
-    letter-spacing:-1.5px;
-  }
-
-  .hero p{
-    font-size:16px;
-  }
-
-  .calculator,
-  .content-section{
-    padding:20px;
-    border-radius:15px;
-  }
-
-  .related{
-    grid-template-columns:1fr;
-  }
-
-  .foot{
-    flex-direction:column;
-    align-items:flex-start;
-  }
-
-  .links{
-    gap:12px;
-  }
+  .hero{padding:40px 0 25px}
+  h1{font-size:36px;letter-spacing:-1.5px}
+  .hero p{font-size:16px}
+  .calculator,.content-section{padding:20px;border-radius:15px}
+  .related{grid-template-columns:1fr}
+  .foot{flex-direction:column;align-items:flex-start}
+  .links{gap:12px}
 }
 </style>
 </head>
@@ -377,160 +194,107 @@ footer{
 <body>
 
 <header>
-
 <div class="wrap nav">
-
-  <a href="../" class="logo">
-    Utility<span>Tools</span>
-  </a>
-
-  <a href="../" class="back">
-    ← All tools
-  </a>
-
+  <a href="../" class="logo">Utility<span>Tools</span></a>
+  <a href="../" class="back">← All tools</a>
 </div>
-
 </header>
-
 
 <main>
 
 <section class="hero">
-
 <div class="wrap">
-
-  <div class="tag">
-    Free • Fast • No sign-up
-  </div>
-
+  <div class="tag">Free • Fast • No sign-up</div>
   <h1>Age Calculator</h1>
-
   <p>
-    Calculate your exact age in years, months, and days from your date of birth.
+    Calculate your exact age in years, months, and days from your date of birth,
+    with total days lived and days until your next birthday.
   </p>
-
 </div>
-
 </section>
-
 
 <section>
-
 <div class="wrap">
-
 <div class="calculator">
 
-  <label for="birthDate">
-    Date of birth
-  </label>
+  <label for="birthDate">Date of birth</label>
+  <input type="date" id="birthDate">
 
-  <input
-    type="date"
-    id="birthDate"
-  >
+  <label for="onDate">Calculate age on (optional)</label>
+  <input type="date" id="onDate">
+  <div class="hint">Leave blank to use today's date.</div>
 
-
-  <button
-    class="calculate"
-    onclick="calculateAge()">
-    Calculate Age
-  </button>
-
+  <button class="calculate" onclick="calculateAge()">Calculate Age</button>
 
   <div class="result" id="result">
-
     <strong>Your age</strong>
-
-    <span>
-      Enter your date of birth above.
-    </span>
-
+    <span>Enter your date of birth above.</span>
   </div>
 
 </div>
-
 </div>
-
 </section>
 
-
 <section class="content">
-
 <div class="wrap">
 
-
 <!-- HOW IT WORKS -->
-
 <div class="content-section">
 
   <h2>How the age calculator works</h2>
 
   <p>
     Enter your date of birth and the calculator compares it with
-    today's date. It calculates your completed years, months, and
-    days while accounting for different month lengths and leap years.
+    today's date, or with any other date you choose. It calculates your
+    completed years, months, and days while accounting for different
+    month lengths and leap years.
   </p>
 
-  <h3>Age calculation</h3>
+  <h3>How to calculate age from date of birth</h3>
 
   <p>
-    Your age is calculated by comparing the year, month, and day of
-    your birth date with the current date. If the current day or month
-    has not yet reached your birth day or month, the calculation adjusts
-    the result accordingly.
+    Start with the number of years between your birth date and the
+    target date. If your birthday has not yet happened in the target year,
+    subtract one year. Then count the months and days since your last birthday.
   </p>
+
+  <div class="formula">
+    Age = completed years + months since last birthday + days since that month
+  </div>
 
 </div>
 
-
 <!-- EXAMPLES -->
-
 <div class="content-section">
 
   <h2>Age calculation examples</h2>
+  <p>These examples calculate age on 5 December 2026.</p>
 
   <div class="example">
-
-    <strong>Birthday has already occurred this year</strong>
-
-    <p>
-      If your birthday has passed in the current year, your completed
-      age is the current year minus your birth year, with the remaining
-      months and days calculated from your most recent birthday.
-    </p>
-
+    <strong>Born 15 March 2000 (birthday already passed this year)</strong>
+    <p>Last birthday: 15 March 2026, which makes 26 completed years. From 15 March to 5 December is 8 months and 20 days.</p>
+    <p class="answer-line">Age: 26 years, 8 months, 20 days</p>
   </div>
 
-
   <div class="example">
-
-    <strong>Birthday has not occurred yet</strong>
-
-    <p>
-      If your birthday is still ahead in the current year, the calculator
-      adjusts the completed years and calculates the remaining months
-      and days correctly.
-    </p>
-
+    <strong>Born 25 December 1995 (birthday not yet reached this year)</strong>
+    <p>Last birthday: 25 December 2025, which makes 30 completed years. From 25 December 2025 to 5 December 2026 is 11 months and 10 days.</p>
+    <p class="answer-line">Age: 30 years, 11 months, 10 days</p>
   </div>
 
-
   <div class="example">
-
-    <strong>Leap-year birthdays</strong>
-
+    <strong>Born 29 February 2000 (leap-year birthday)</strong>
     <p>
-      The calculation takes different month lengths and leap years into
-      account when determining the number of completed days.
+      The calculator counts months and days from the 29th, so 29 February 2000
+      to 5 December 2026 comes to 26 years, 9 months and 6 days.
+      In years without a 29 February, the birthday is counted as 28 February.
     </p>
-
+    <p class="answer-line">Age: 26 years, 9 months, 6 days</p>
   </div>
 
 </div>
 
-
 <!-- DATE INFORMATION -->
-
 <div class="content-section">
 
   <h2>Why exact age can be different from a simple year calculation</h2>
@@ -541,293 +305,236 @@ footer{
   </p>
 
   <p>
-    For example, someone born late in the year may still be one year
-    younger in completed years than a simple year-to-year subtraction
-    suggests until their birthday arrives.
+    For example, someone born on 25 December 1995 is 30 on 5 December 2026,
+    not 31, because they have not yet reached their birthday that year.
   </p>
 
 </div>
 
-
 <!-- FAQ -->
-
 <div class="content-section">
 
   <h2>Frequently asked questions</h2>
 
-
   <div class="faq">
-
-    <button onclick="toggleFaq(this)">
-      <span>How does the age calculator calculate my age?</span>
-      <span>+</span>
-    </button>
-
+    <button onclick="toggleFaq(this)"><span>How do I calculate my age from my date of birth?</span><span>+</span></button>
     <div class="answer">
-      The calculator compares your date of birth with today's date
-      and calculates the completed years, months, and days between
-      the two dates.
+      Subtract your birth year from the current year, subtract one more year if
+      your birthday has not happened yet, then count the months and days since
+      your last birthday. The calculator above does this for you.
     </div>
-
   </div>
 
+  <div class="faq">
+    <button onclick="toggleFaq(this)"><span>How can I calculate my age on a specific date?</span><span>+</span></button>
+    <div class="answer">
+      Enter your date of birth, then choose the date in the "Calculate age on"
+      field. This is useful for forms, exams, and eligibility checks that ask for
+      your age on a particular date.
+    </div>
+  </div>
 
   <div class="faq">
+    <button onclick="toggleFaq(this)"><span>How many days old am I?</span><span>+</span></button>
+    <div class="answer">
+      The result shows the total number of days between your date of birth and
+      the date you calculate on, as well as the total in weeks and months.
+    </div>
+  </div>
 
-    <button onclick="toggleFaq(this)">
-      <span>Does the calculator account for leap years?</span>
-      <span>+</span>
-    </button>
-
+  <div class="faq">
+    <button onclick="toggleFaq(this)"><span>Does the calculator account for leap years?</span><span>+</span></button>
     <div class="answer">
       Yes. The calculation uses calendar dates and accounts for
       different month lengths, including leap years.
     </div>
-
   </div>
 
-
   <div class="faq">
-
-    <button onclick="toggleFaq(this)">
-      <span>Can I calculate someone's age in the future?</span>
-      <span>+</span>
-    </button>
-
+    <button onclick="toggleFaq(this)"><span>Can I use a date of birth in the future?</span><span>+</span></button>
     <div class="answer">
-      No. A date of birth in the future is treated as invalid because
-      a person's current age cannot be calculated from a future date.
+      No. A date of birth that comes after the date you calculate on is treated
+      as invalid, because an age cannot be calculated from it.
     </div>
-
-  </div>
-
-
-  <div class="faq">
-
-    <button onclick="toggleFaq(this)">
-      <span>Is the result updated automatically?</span>
-      <span>+</span>
-    </button>
-
-    <div class="answer">
-      The calculator uses the current date each time you calculate
-      your age, so the result reflects the date on which you use it.
-    </div>
-
   </div>
 
 </div>
 
-
 <!-- RELATED -->
-
 <div class="content-section">
 
   <h2>Related calculators</h2>
 
   <div class="related">
-
-    <a href="../percentage-calculator/">
-      Percentage Calculator
-    </a>
-
-    <a href="../discount-calculator/">
-      Discount Calculator
-    </a>
-
-    <a href="../unit-converter/">
-      Unit Converter
-    </a>
-
+    <a href="../date-difference/">Date Difference</a>
+    <a href="../percentage-calculator/">Percentage Calculator</a>
+    <a href="../discount-calculator/">Discount Calculator</a>
   </div>
 
 </div>
 
 </div>
-
 </section>
 
 </main>
 
-
 <footer>
-
 <div class="wrap foot">
-
-  <div>
-    © 2026 Utility Tools
-  </div>
-
+  <div>© 2026 Utility Tools</div>
   <div class="links">
-
-    <a href="../about/">
-      About
-    </a>
-
-    <a href="../privacy-policy/">
-      Privacy
-    </a>
-
-    <a href="../terms/">
-      Terms
-    </a>
-
-    <a href="../contact/">
-      Contact
-    </a>
-
+    <a href="../about/">About</a>
+    <a href="../privacy-policy/">Privacy</a>
+    <a href="../terms/">Terms</a>
+    <a href="../contact/">Contact</a>
   </div>
-
 </div>
-
 </footer>
-
 
 <script>
 
+function parseDate(value){
+  return new Date(value + "T00:00:00");
+}
+
+function formatDate(date){
+  return date.toLocaleDateString("en-GB",{
+    day:"numeric",
+    month:"long",
+    year:"numeric"
+  });
+}
+
+// Birthday in a given year. A 29 February birthday falls on 28 February
+// in years that are not leap years.
+function birthdayInYear(birth, year){
+  const d = new Date(year, birth.getMonth(), birth.getDate());
+  if(d.getMonth() !== birth.getMonth()){
+    return new Date(year, birth.getMonth() + 1, 0);
+  }
+  return d;
+}
+
 function calculateAge(){
 
-  const input =
-    document.getElementById("birthDate");
+  const birthInput = document.getElementById("birthDate");
+  const onInput = document.getElementById("onDate");
+  const result = document.getElementById("result");
 
-  const result =
-    document.getElementById("result");
-
-
-  if(!input.value){
-
+  if(!birthInput.value){
     result.innerHTML =
       "<strong>Please enter your date of birth</strong>" +
       "<span>Select a valid date to continue.</span>";
-
     return;
   }
 
+  const birth = parseDate(birthInput.value);
 
-  const birth =
-    new Date(input.value + "T00:00:00");
-
-
-  const today =
-    new Date();
-
-
+  const today = new Date();
   today.setHours(0,0,0,0);
 
+  const usingToday = !onInput.value;
+  const target = usingToday ? today : parseDate(onInput.value);
 
-  if(
-    Number.isNaN(birth.getTime()) ||
-    birth > today
-  ){
-
+  if(Number.isNaN(birth.getTime()) || Number.isNaN(target.getTime())){
     result.innerHTML =
       "<strong>Invalid date</strong>" +
-      "<span>Your date of birth cannot be in the future.</span>";
-
+      "<span>Please enter valid dates.</span>";
     return;
   }
 
+  if(birth > target){
+    result.innerHTML =
+      "<strong>Invalid date</strong>" +
+      "<span>" +
+        (usingToday
+          ? "Your date of birth cannot be in the future."
+          : "The date of birth cannot be after the date you are calculating on.") +
+      "</span>";
+    return;
+  }
 
-  let years =
-    today.getFullYear() -
-    birth.getFullYear();
-
-
-  let months =
-    today.getMonth() -
-    birth.getMonth();
-
-
-  let days =
-    today.getDate() -
-    birth.getDate();
-
+  let years = target.getFullYear() - birth.getFullYear();
+  let months = target.getMonth() - birth.getMonth();
+  let days = target.getDate() - birth.getDate();
 
   if(days < 0){
-
     months--;
-
-    const previousMonth =
-      new Date(
-        today.getFullYear(),
-        today.getMonth(),
-        0
-      );
-
-    days +=
-      previousMonth.getDate();
-
+    const previousMonth = new Date(target.getFullYear(), target.getMonth(), 0);
+    days += previousMonth.getDate();
   }
-
 
   if(months < 0){
-
     years--;
-
     months += 12;
-
   }
 
+  const DAY = 24 * 60 * 60 * 1000;
+  const totalDays = Math.round((target - birth) / DAY);
+  const totalWeeks = Math.floor(totalDays / 7);
+  const extraDays = totalDays % 7;
+  const totalMonths = years * 12 + months;
+
+  const lastBirthday = birthdayInYear(birth, birth.getFullYear() + years);
+
+  let nextBirthday = birthdayInYear(birth, target.getFullYear());
+  if(nextBirthday < target){
+    nextBirthday = birthdayInYear(birth, target.getFullYear() + 1);
+  }
+  const daysUntil = Math.round((nextBirthday - target) / DAY);
+
+  const nextLine = daysUntil === 0
+    ? "Today is the birthday!"
+    : "Next birthday: " + formatDate(nextBirthday) +
+      " (in " + daysUntil + (daysUntil === 1 ? " day)" : " days)");
+
+  const title = usingToday ? "That is your current age." : "Age on " + formatDate(target) + ".";
+
+  const weekday = birth.toLocaleDateString("en-GB",{
+    weekday:"long",
+    day:"numeric",
+    month:"long",
+    year:"numeric"
+  });
 
   result.innerHTML =
-    "<strong>" +
-    years +
-    " years, " +
-    months +
-    " months, " +
-    days +
-    " days" +
-    "</strong>" +
-
+    "<strong>" + years + " years, " + months + " months, " + days + " days</strong>" +
     "<span>" +
-    "That is your current age." +
-    "</span>";
-
+      title + "<br>" +
+      "Total: " + totalMonths.toLocaleString() + " months, " +
+      totalWeeks.toLocaleString() + " weeks and " + extraDays +
+      (extraDays === 1 ? " day" : " days") +
+      " (" + totalDays.toLocaleString() + " days)<br>" +
+      nextLine +
+    "</span>" +
+    "<div class=\"steps\">" +
+      "<b>Working</b>" +
+      "Born: " + weekday + "<br>" +
+      "Calculated on: " + formatDate(target) + "<br>" +
+      "Step 1: Last birthday was " + formatDate(lastBirthday) +
+      ", so completed years = " + years + "<br>" +
+      "Step 2: From " + formatDate(lastBirthday) + " to " + formatDate(target) +
+      " is " + months + (months === 1 ? " month" : " months") +
+      " and " + days + (days === 1 ? " day" : " days") + "<br>" +
+      "Step 3: Total days from birth = " + totalDays.toLocaleString() +
+    "</div>";
 }
-
 
 function toggleFaq(button){
 
-  const faq =
-    button.parentElement;
+  const faq = button.parentElement;
+  const isOpen = faq.classList.contains("open");
 
-  const isOpen =
-    faq.classList.contains("open");
-
-
-  document
-    .querySelectorAll(".faq")
-    .forEach(item => {
-
-      item.classList.remove("open");
-
-      const symbol =
-        item.querySelector(
-          "button span:last-child"
-        );
-
-      if(symbol){
-        symbol.textContent = "+";
-      }
-
-    });
-
+  document.querySelectorAll(".faq").forEach(item => {
+    item.classList.remove("open");
+    const symbol = item.querySelector("button span:last-child");
+    if(symbol){ symbol.textContent = "+"; }
+  });
 
   if(!isOpen){
-
     faq.classList.add("open");
-
-    const symbol =
-      button.querySelector(
-        "span:last-child"
-      );
-
-    if(symbol){
-      symbol.textContent = "−";
-    }
-
+    const symbol = button.querySelector("span:last-child");
+    if(symbol){ symbol.textContent = "−"; }
   }
-
 }
 
 </script>
