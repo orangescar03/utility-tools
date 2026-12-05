@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 
-<meta name="description" content="Free simple interest calculator. Calculate simple interest, total interest, and final amount from your principal, interest rate, and time.">
+<meta name="description" content="Free simple interest calculator. Calculate simple interest, total interest, and final amount (principal + interest) in ₹, $, £ or €, with step-by-step working.">
 
 <meta name="google-site-verification" content="QxPjoJB8AlcNWDkujc1nF5abSkH8GgDbswVTqJ_wzo0">
 
@@ -33,84 +33,24 @@ body{
   line-height:1.6;
 }
 
-a{
-  text-decoration:none;
-  color:inherit;
-}
+a{text-decoration:none;color:inherit}
 
-.wrap{
-  width:calc(100% - 24px);
-  max-width:900px;
-  margin:auto;
-}
+.wrap{width:calc(100% - 24px);max-width:900px;margin:auto}
 
 /* HEADER */
-
-header{
-  background:#fff;
-  border-bottom:1px solid var(--line);
-  position:sticky;
-  top:0;
-  z-index:10;
-}
-
-.nav{
-  min-height:64px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:20px;
-}
-
-.logo{
-  font-size:19px;
-  font-weight:800;
-}
-
-.logo span{
-  color:var(--blue);
-}
-
-.back{
-  color:var(--muted);
-  font-size:14px;
-  font-weight:600;
-}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.nav{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:19px;font-weight:800}
+.logo span{color:var(--blue)}
+.back{color:var(--muted);font-size:14px;font-weight:600}
 
 /* HERO */
-
-.hero{
-  text-align:center;
-  padding:48px 0 30px;
-}
-
-.tag{
-  display:inline-block;
-  background:var(--blue-light);
-  color:var(--blue);
-  padding:6px 12px;
-  border-radius:999px;
-  font-size:13px;
-  font-weight:700;
-  margin-bottom:16px;
-}
-
-h1{
-  margin:0 auto 12px;
-  font-size:clamp(34px,6vw,52px);
-  line-height:1.08;
-  letter-spacing:-2px;
-}
-
-.hero p{
-  max-width:680px;
-  margin:0 auto;
-  color:var(--muted);
-  font-size:17px;
-}
+.hero{text-align:center;padding:48px 0 30px}
+.tag{display:inline-block;background:var(--blue-light);color:var(--blue);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;margin-bottom:16px}
+h1{margin:0 auto 12px;font-size:clamp(34px,6vw,52px);line-height:1.08;letter-spacing:-2px}
+.hero p{max-width:680px;margin:0 auto;color:var(--muted);font-size:17px}
 
 /* CALCULATOR */
-
 .calculator{
   background:var(--card);
   border:1px solid var(--line);
@@ -120,14 +60,9 @@ h1{
   box-shadow:0 4px 20px rgba(16,24,40,.04);
 }
 
-label{
-  display:block;
-  margin-bottom:7px;
-  font-size:14px;
-  font-weight:700;
-}
+label{display:block;margin-bottom:7px;font-size:14px;font-weight:700}
 
-input{
+input,select{
   width:100%;
   height:48px;
   padding:0 14px;
@@ -135,11 +70,13 @@ input{
   border:1px solid #d0d5dd;
   border-radius:10px;
   background:#fff;
+  color:var(--text);
   font-size:16px;
+  font-family:inherit;
   outline:none;
 }
 
-input:focus{
+input:focus,select:focus{
   border-color:var(--blue);
   box-shadow:0 0 0 3px rgba(37,99,235,.10);
 }
@@ -156,37 +93,27 @@ input:focus{
   cursor:pointer;
 }
 
-.calculate:hover{
-  opacity:.94;
-}
+.calculate:hover{opacity:.94}
 
-.result{
-  margin-top:15px;
-  padding:17px;
-  border-radius:11px;
-  background:var(--blue-light);
-  color:var(--text);
-  text-align:center;
-}
+.result{margin-top:15px;padding:17px;border-radius:11px;background:var(--blue-light);color:var(--text);text-align:center}
+.result strong{display:block;font-size:25px;margin-bottom:4px}
+.result span{display:block;color:var(--muted);font-size:14px;line-height:1.8}
 
-.result strong{
-  display:block;
-  font-size:25px;
-  margin-bottom:4px;
-}
-
-.result span{
-  display:block;
+.steps{
+  margin-top:12px;
+  padding-top:12px;
+  border-top:1px solid #bfdbfe;
+  text-align:left;
   color:var(--muted);
   font-size:14px;
   line-height:1.8;
+  overflow-wrap:anywhere;
 }
+
+.steps b{display:block;color:var(--text);margin-bottom:2px}
 
 /* CONTENT */
-
-.content{
-  padding-bottom:45px;
-}
+.content{padding-bottom:45px}
 
 .content-section{
   background:#fff;
@@ -196,21 +123,9 @@ input:focus{
   margin-bottom:16px;
 }
 
-.content-section h2{
-  margin:0 0 12px;
-  font-size:24px;
-  letter-spacing:-.5px;
-}
-
-.content-section h3{
-  margin:22px 0 7px;
-  font-size:18px;
-}
-
-.content-section p{
-  margin:0 0 13px;
-  color:#475467;
-}
+.content-section h2{margin:0 0 12px;font-size:24px;letter-spacing:-.5px}
+.content-section h3{margin:22px 0 7px;font-size:18px}
+.content-section p{margin:0 0 13px;color:#475467}
 
 .formula{
   padding:14px;
@@ -224,30 +139,15 @@ input:focus{
 }
 
 /* EXAMPLES */
-
-.example{
-  padding:14px 0;
-  border-top:1px solid var(--line);
-}
-
-.example:first-of-type{
-  border-top:0;
-}
-
-.example strong{
-  display:block;
-  margin-bottom:4px;
-}
+.example{padding:14px 0;border-top:1px solid var(--line)}
+.example:first-of-type{border-top:0}
+.example strong{display:block;margin-bottom:4px}
+.example p{margin:0 0 6px}
+.example .answer-line{color:var(--text);font-weight:600}
 
 /* FAQ */
-
-.faq{
-  border-top:1px solid var(--line);
-}
-
-.faq:first-of-type{
-  border-top:0;
-}
+.faq{border-top:1px solid var(--line)}
+.faq:first-of-type{border-top:0}
 
 .faq button{
   width:100%;
@@ -267,109 +167,30 @@ input:focus{
   cursor:pointer;
 }
 
-.faq button span:last-child{
-  color:var(--muted);
-  font-size:19px;
-  flex-shrink:0;
-  margin-left:15px;
-}
-
-.answer{
-  display:none;
-  padding:0 0 16px;
-  color:var(--muted);
-  font-size:14px;
-}
-
-.faq.open .answer{
-  display:block;
-}
+.faq button span:last-child{color:var(--muted);font-size:19px;flex-shrink:0;margin-left:15px}
+.answer{display:none;padding:0 0 16px;color:var(--muted);font-size:14px}
+.faq.open .answer{display:block}
 
 /* RELATED */
-
-.related{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:12px;
-}
-
-.related a{
-  background:var(--blue-light);
-  color:var(--blue);
-  padding:14px;
-  border-radius:11px;
-  text-align:center;
-  font-size:14px;
-  font-weight:700;
-}
-
-.related a:hover{
-  background:#dbeafe;
-}
+.related{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.related a{background:var(--blue-light);color:var(--blue);padding:14px;border-radius:11px;text-align:center;font-size:14px;font-weight:700}
+.related a:hover{background:#dbeafe}
 
 /* FOOTER */
-
-footer{
-  background:#fff;
-  border-top:1px solid var(--line);
-  padding:28px 0;
-  color:var(--muted);
-  font-size:13px;
-}
-
-.foot{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:20px;
-  flex-wrap:wrap;
-}
-
-.links{
-  display:flex;
-  gap:18px;
-  flex-wrap:wrap;
-}
-
-.links a:hover{
-  color:var(--blue);
-}
+footer{background:#fff;border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.links{display:flex;gap:18px;flex-wrap:wrap}
+.links a:hover{color:var(--blue)}
 
 /* MOBILE */
-
 @media(max-width:700px){
-
-  .hero{
-    padding:40px 0 25px;
-  }
-
-  h1{
-    font-size:36px;
-    letter-spacing:-1.5px;
-  }
-
-  .hero p{
-    font-size:16px;
-  }
-
-  .calculator,
-  .content-section{
-    padding:20px;
-    border-radius:15px;
-  }
-
-  .related{
-    grid-template-columns:1fr;
-  }
-
-  .foot{
-    flex-direction:column;
-    align-items:flex-start;
-  }
-
-  .links{
-    gap:12px;
-  }
+  .hero{padding:40px 0 25px}
+  h1{font-size:36px;letter-spacing:-1.5px}
+  .hero p{font-size:16px}
+  .calculator,.content-section{padding:20px;border-radius:15px}
+  .related{grid-template-columns:1fr}
+  .foot{flex-direction:column;align-items:flex-start}
+  .links{gap:12px}
 }
 </style>
 </head>
@@ -377,123 +198,61 @@ footer{
 <body>
 
 <header>
-
 <div class="wrap nav">
-
-  <a href="../" class="logo">
-    Utility<span>Tools</span>
-  </a>
-
-  <a href="../" class="back">
-    ← All tools
-  </a>
-
+  <a href="../" class="logo">Utility<span>Tools</span></a>
+  <a href="../" class="back">← All tools</a>
 </div>
-
 </header>
-
 
 <main>
 
 <section class="hero">
-
 <div class="wrap">
-
-  <div class="tag">
-    Free • Fast • No sign-up
-  </div>
-
+  <div class="tag">Free • Fast • No sign-up</div>
   <h1>Simple Interest Calculator</h1>
-
   <p>
-    Calculate simple interest and the total amount from your principal,
-    interest rate, and investment period.
+    Calculate simple interest and the total amount (principal plus interest)
+    from your principal, interest rate, and time, with the working shown step by step.
   </p>
-
 </div>
-
 </section>
-
 
 <section>
-
 <div class="wrap">
-
 <div class="calculator">
 
-  <label for="principal">
-    Principal amount (₹)
-  </label>
+  <label for="currency">Currency</label>
+  <select id="currency" onchange="updateCurrency()">
+    <option value="INR" selected>₹ Indian rupee (INR)</option>
+    <option value="USD">$ US dollar (USD)</option>
+    <option value="GBP">£ British pound (GBP)</option>
+    <option value="EUR">€ Euro (EUR)</option>
+  </select>
 
-  <input
-    type="number"
-    id="principal"
-    placeholder="e.g. 100000"
-    min="0"
-    step="any"
-    inputmode="decimal"
-  >
+  <label for="principal" id="principalLabel">Principal amount (₹)</label>
+  <input type="number" id="principal" placeholder="e.g. 100000" min="0" step="any" inputmode="decimal">
 
+  <label for="rate">Annual interest rate (%)</label>
+  <input type="number" id="rate" placeholder="e.g. 8" min="0" step="any" inputmode="decimal">
 
-  <label for="rate">
-    Annual interest rate (%)
-  </label>
+  <label for="time">Time (years)</label>
+  <input type="number" id="time" placeholder="e.g. 5" min="0" step="any" inputmode="decimal">
 
-  <input
-    type="number"
-    id="rate"
-    placeholder="e.g. 8"
-    min="0"
-    step="any"
-    inputmode="decimal"
-  >
-
-
-  <label for="time">
-    Time (years)
-  </label>
-
-  <input
-    type="number"
-    id="time"
-    placeholder="e.g. 5"
-    min="0"
-    step="any"
-    inputmode="decimal"
-  >
-
-
-  <button
-    class="calculate"
-    onclick="calculateInterest()">
-    Calculate Interest
-  </button>
-
+  <button class="calculate" onclick="calculateInterest()">Calculate Interest</button>
 
   <div class="result" id="result">
-
     <strong>Your result</strong>
-
-    <span>
-      Enter your principal, interest rate, and time above.
-    </span>
-
+    <span>Enter your principal, interest rate, and time above.</span>
   </div>
 
 </div>
-
 </div>
-
 </section>
 
-
 <section class="content">
-
 <div class="wrap">
 
-
 <!-- HOW IT WORKS -->
-
 <div class="content-section">
 
   <h2>How simple interest is calculated</h2>
@@ -506,71 +265,72 @@ footer{
 
   <h3>Simple interest formula</h3>
 
-  <div class="formula">
-    Simple Interest = Principal × Rate × Time ÷ 100
-  </div>
+  <div class="formula">Simple Interest = Principal × Rate × Time ÷ 100</div>
 
   <p>
     The rate is expressed as an annual percentage and the time is
-    expressed in years.
+    expressed in years. For example, 6 months is 0.5 years.
   </p>
 
   <h3>Total amount</h3>
 
-  <div class="formula">
-    Total Amount = Principal + Simple Interest
+  <div class="formula">Total Amount = Principal + Simple Interest</div>
+
+</div>
+
+<!-- PRINCIPAL PLUS INTEREST -->
+<div class="content-section">
+
+  <h2>How to calculate simple interest plus principal</h2>
+
+  <p>
+    To find the final amount you will get back or owe, work out the simple
+    interest first, then add it to the original principal.
+  </p>
+
+  <div class="example">
+    <strong>Example: $10,000 at 5% for 3 years</strong>
+    <p>Step 1: Interest = 10,000 × 5 × 3 ÷ 100 = 1,500</p>
+    <p>Step 2: Total amount = 10,000 + 1,500 = 11,500</p>
+    <p class="answer-line">Answer: $1,500 interest, $11,500 total amount.</p>
   </div>
 
 </div>
 
-
 <!-- EXAMPLES -->
-
 <div class="content-section">
 
   <h2>Simple interest examples</h2>
 
   <div class="example">
-
     <strong>₹1,00,000 at 8% for 5 years</strong>
-
-    <p>
-      Enter ₹1,00,000 as the principal, 8% as the annual interest
-      rate, and 5 years as the time period. The calculator will
-      determine the simple interest and total amount.
-    </p>
-
+    <p>Interest = 1,00,000 × 8 × 5 ÷ 100 = ₹40,000</p>
+    <p class="answer-line">Total amount = ₹1,00,000 + ₹40,000 = ₹1,40,000</p>
   </div>
 
-
   <div class="example">
-
     <strong>₹50,000 at 10% for 3 years</strong>
-
-    <p>
-      The simple interest depends directly on the principal, annual
-      rate, and length of the investment or loan period.
-    </p>
-
+    <p>Interest = 50,000 × 10 × 3 ÷ 100 = ₹15,000</p>
+    <p class="answer-line">Total amount = ₹50,000 + ₹15,000 = ₹65,000</p>
   </div>
 
+  <div class="example">
+    <strong>$5,000 at 4% for 2 years</strong>
+    <p>Interest = 5,000 × 4 × 2 ÷ 100 = $400</p>
+    <p class="answer-line">Total amount = $5,000 + $400 = $5,400</p>
+  </div>
 
   <div class="example">
-
     <strong>0% interest</strong>
-
     <p>
       If the interest rate is 0%, no interest is earned or charged,
       so the total amount remains equal to the principal.
     </p>
-
   </div>
 
 </div>
 
-
 <!-- SIMPLE VS COMPOUND -->
-
 <div class="content-section">
 
   <h2>Simple interest vs compound interest</h2>
@@ -588,164 +348,142 @@ footer{
 
 </div>
 
-
 <!-- FAQ -->
-
 <div class="content-section">
 
   <h2>Frequently asked questions</h2>
 
-
   <div class="faq">
-
-    <button onclick="toggleFaq(this)">
-      <span>What is simple interest?</span>
-      <span>+</span>
-    </button>
-
+    <button onclick="toggleFaq(this)"><span>What is simple interest?</span><span>+</span></button>
     <div class="answer">
       Simple interest is interest calculated on the original principal
       amount without adding previously earned interest to the principal.
     </div>
-
   </div>
 
-
   <div class="faq">
-
-    <button onclick="toggleFaq(this)">
-      <span>What is the simple interest formula?</span>
-      <span>+</span>
-    </button>
-
+    <button onclick="toggleFaq(this)"><span>What is the simple interest formula?</span><span>+</span></button>
     <div class="answer">
       The standard formula is Simple Interest = Principal × Rate × Time ÷ 100,
       when the annual rate is expressed as a percentage and time is measured
       in years.
     </div>
-
   </div>
 
+  <div class="faq">
+    <button onclick="toggleFaq(this)"><span>How do I calculate simple interest plus principal?</span><span>+</span></button>
+    <div class="answer">
+      Calculate the interest with Principal × Rate × Time ÷ 100, then add the
+      principal. For $10,000 at 5% for 3 years, the interest is $1,500 and the
+      total amount is $11,500.
+    </div>
+  </div>
 
   <div class="faq">
-
-    <button onclick="toggleFaq(this)">
-      <span>What is the difference between simple and compound interest?</span>
-      <span>+</span>
-    </button>
-
+    <button onclick="toggleFaq(this)"><span>What is the difference between simple and compound interest?</span><span>+</span></button>
     <div class="answer">
       Simple interest is calculated on the original principal, while
       compound interest also accounts for interest accumulated during
       previous periods.
     </div>
-
   </div>
 
+  <div class="faq">
+    <button onclick="toggleFaq(this)"><span>How do I enter months instead of years?</span><span>+</span></button>
+    <div class="answer">
+      Divide the months by 12 and enter the result as years. For example,
+      18 months is 1.5 years and 6 months is 0.5 years.
+    </div>
+  </div>
 
   <div class="faq">
-
-    <button onclick="toggleFaq(this)">
-      <span>What happens when the interest rate is 0%?</span>
-      <span>+</span>
-    </button>
-
+    <button onclick="toggleFaq(this)"><span>What happens when the interest rate is 0%?</span><span>+</span></button>
     <div class="answer">
       No interest is added when the rate is 0%, so the final amount
       remains equal to the original principal.
     </div>
-
   </div>
 
 </div>
 
-
 <!-- RELATED -->
-
 <div class="content-section">
 
   <h2>Related calculators</h2>
 
   <div class="related">
-
-    <a href="../compound-interest/">
-      Compound Interest
-    </a>
-
-    <a href="../emi-calculator/">
-      EMI Calculator
-    </a>
-
-    <a href="../sip-calculator/">
-      SIP Calculator
-    </a>
-
+    <a href="../compound-interest/">Compound Interest</a>
+    <a href="../emi-calculator/">EMI Calculator</a>
+    <a href="../sip-calculator/">SIP Calculator</a>
   </div>
 
 </div>
 
 </div>
-
 </section>
 
 </main>
 
-
 <footer>
-
 <div class="wrap foot">
-
-  <div>
-    © 2026 Utility Tools
-  </div>
-
+  <div>© 2026 Utility Tools</div>
   <div class="links">
-
-    <a href="../about/">
-      About
-    </a>
-
-    <a href="../privacy-policy/">
-      Privacy
-    </a>
-
-    <a href="../terms/">
-      Terms
-    </a>
-
-    <a href="../contact/">
-      Contact
-    </a>
-
+    <a href="../about/">About</a>
+    <a href="../privacy-policy/">Privacy</a>
+    <a href="../terms/">Terms</a>
+    <a href="../contact/">Contact</a>
   </div>
-
 </div>
-
 </footer>
-
 
 <script>
 
+const CURRENCIES = {
+  INR: { symbol: "₹", locale: "en-IN" },
+  USD: { symbol: "$", locale: "en-US" },
+  GBP: { symbol: "£", locale: "en-GB" },
+  EUR: { symbol: "€", locale: "en-IE" }
+};
+
+function currentCurrency(){
+  return document.getElementById("currency").value;
+}
+
+function updateCurrency(){
+  const c = CURRENCIES[currentCurrency()];
+  document.getElementById("principalLabel").textContent =
+    "Principal amount (" + c.symbol + ")";
+
+  // Refresh the result if the person has already calculated
+  const p = document.getElementById("principal").value;
+  const r = document.getElementById("rate").value;
+  const t = document.getElementById("time").value;
+  if(p !== "" && r !== "" && t !== ""){
+    calculateInterest();
+  }
+}
+
+function formatCurrency(number){
+  const code = currentCurrency();
+  return number.toLocaleString(CURRENCIES[code].locale,{
+    style:"currency",
+    currency:code,
+    maximumFractionDigits:2
+  });
+}
+
+function formatNumber(number){
+  return number.toLocaleString(CURRENCIES[currentCurrency()].locale,{
+    maximumFractionDigits:2
+  });
+}
+
 function calculateInterest(){
 
-  const principal =
-    parseFloat(
-      document.getElementById("principal").value
-    );
-
-  const rate =
-    parseFloat(
-      document.getElementById("rate").value
-    );
-
-  const time =
-    parseFloat(
-      document.getElementById("time").value
-    );
-
-  const result =
-    document.getElementById("result");
-
+  const principal = parseFloat(document.getElementById("principal").value);
+  const rate = parseFloat(document.getElementById("rate").value);
+  const time = parseFloat(document.getElementById("time").value);
+  const result = document.getElementById("result");
 
   if(
     !Number.isFinite(principal) ||
@@ -755,92 +493,48 @@ function calculateInterest(){
     rate < 0 ||
     time < 0
   ){
-
     result.innerHTML =
       "<strong>Enter valid values</strong>" +
       "<span>Please enter valid principal, interest rate, and time values.</span>";
-
     return;
   }
 
-
-  const interest =
-    principal * rate * time / 100;
-
-
-  const totalAmount =
-    principal + interest;
-
+  const interest = principal * rate * time / 100;
+  const totalAmount = principal + interest;
 
   result.innerHTML =
-    "<strong>Simple interest: " +
-    formatCurrency(interest) +
-    "</strong>" +
-
+    "<strong>Simple interest: " + formatCurrency(interest) + "</strong>" +
     "<span>" +
-
-    "Principal: " +
-    formatCurrency(principal) +
-
-    "<br>" +
-
-    "Total amount: " +
-    formatCurrency(totalAmount) +
-
-    "</span>";
-
+      "Principal: " + formatCurrency(principal) + "<br>" +
+      "Total amount: " + formatCurrency(totalAmount) +
+    "</span>" +
+    "<div class=\"steps\">" +
+      "<b>Working</b>" +
+      "Step 1: Interest = Principal × Rate × Time ÷ 100<br>" +
+      "= " + formatNumber(principal) + " × " + formatNumber(rate) +
+      " × " + formatNumber(time) + " ÷ 100 = " + formatCurrency(interest) + "<br>" +
+      "Step 2: Total amount = Principal + Interest<br>" +
+      "= " + formatNumber(principal) + " + " + formatNumber(interest) +
+      " = " + formatCurrency(totalAmount) +
+    "</div>";
 }
-
-
-function formatCurrency(number){
-
-  return number.toLocaleString("en-IN",{
-    style:"currency",
-    currency:"INR",
-    maximumFractionDigits:2
-  });
-
-}
-
 
 function toggleFaq(button){
 
-  const faq =
-    button.parentElement;
+  const faq = button.parentElement;
+  const isOpen = faq.classList.contains("open");
 
-  const isOpen =
-    faq.classList.contains("open");
-
-
-  document
-    .querySelectorAll(".faq")
-    .forEach(item => {
-
-      item.classList.remove("open");
-
-      const symbol =
-        item.querySelector("button span:last-child");
-
-      if(symbol){
-        symbol.textContent = "+";
-      }
-
-    });
-
+  document.querySelectorAll(".faq").forEach(item => {
+    item.classList.remove("open");
+    const symbol = item.querySelector("button span:last-child");
+    if(symbol){ symbol.textContent = "+"; }
+  });
 
   if(!isOpen){
-
     faq.classList.add("open");
-
-    const symbol =
-      button.querySelector("span:last-child");
-
-    if(symbol){
-      symbol.textContent = "−";
-    }
-
+    const symbol = button.querySelector("span:last-child");
+    if(symbol){ symbol.textContent = "−"; }
   }
-
 }
 
 </script>
