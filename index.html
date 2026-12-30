@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 
-<meta name="description" content="Free, simple online calculators and utility tools.">
+<meta name="description" content="Free online calculators: percentage, age, date difference, SIP, EMI, GST, simple and compound interest, BMI, bill splitter and more. No sign-up needed.">
 
 <meta name="google-site-verification" content="QxPjoJB8AlcNWDkujc1nF5abSkH8GgDbswVTqJ_wzo0">
 
@@ -18,10 +18,15 @@
   --muted:#667085;
   --line:#e5e7eb;
   --blue:#2563eb;
+  --blue-light:#eff6ff;
 }
 
 *{
   box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
 }
 
 body{
@@ -29,6 +34,7 @@ body{
   font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   background:var(--bg);
   color:var(--text);
+  line-height:1.5;
 }
 
 a{
@@ -42,6 +48,8 @@ a{
   margin:auto;
 }
 
+/* HEADER */
+
 header{
   background:#fff;
   border-bottom:1px solid var(--line);
@@ -51,7 +59,7 @@ header{
 }
 
 .nav{
-  height:68px;
+  height:64px;
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -74,36 +82,37 @@ nav{
   font-weight:600;
 }
 
+/* HERO */
+
 .hero{
   text-align:center;
-  padding:72px 0 52px;
+  padding:56px 0 30px;
 }
 
 .tag{
   display:inline-block;
-  background:#eff6ff;
+  background:var(--blue-light);
   color:var(--blue);
   padding:6px 12px;
   border-radius:999px;
   font-size:13px;
   font-weight:700;
-  margin-bottom:18px;
+  margin-bottom:16px;
 }
 
 h1{
-  font-size:clamp(38px,6vw,62px);
-  line-height:1.05;
-  letter-spacing:-2.5px;
-  margin:0 auto 18px;
+  font-size:clamp(34px,6vw,58px);
+  line-height:1.07;
+  letter-spacing:-2px;
+  margin:0 auto 14px;
   max-width:800px;
 }
 
 .hero p{
-  max-width:650px;
-  margin:0 auto 30px;
+  max-width:640px;
+  margin:0 auto 26px;
   color:var(--muted);
-  font-size:18px;
-  line-height:1.6;
+  font-size:17px;
 }
 
 .search{
@@ -114,82 +123,164 @@ h1{
 .search input{
   width:100%;
   height:56px;
-  border:1px solid var(--line);
+  border:1px solid #cbd5e1;
   border-radius:14px;
   padding:0 20px;
   font-size:16px;
+  background:#fff;
+  color:var(--text);
+  font-family:inherit;
   outline:0;
-  box-shadow:0 8px 30px #1018280c;
+  box-shadow:0 6px 24px #1018280d;
+}
+
+.search input::placeholder{
+  color:#667085;
 }
 
 .search input:focus{
-  border-color:#93c5fd;
-  box-shadow:0 8px 30px #10182812;
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px rgba(37,99,235,.12);
 }
 
-section{
-  padding:20px 0 64px;
+/* QUICK LINKS */
+
+.quick{
+  max-width:650px;
+  margin:18px auto 0;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:center;
+  gap:8px;
 }
 
-.head{
-  margin-bottom:20px;
+.quick-label{
+  color:var(--muted);
+  font-size:13px;
+  font-weight:600;
+  margin-right:2px;
 }
 
-.head h2{
-  margin:0;
-  font-size:28px;
-  letter-spacing:-.8px;
+.quick a{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:8px 14px;
+  font-size:14px;
+  font-weight:600;
+  color:var(--blue);
 }
 
-.head p{
-  margin:5px 0 0;
+.quick a:hover{
+  background:var(--blue-light);
+  border-color:#bfdbfe;
+}
+
+/* TOOLS */
+
+#tools{
+  padding:14px 0 56px;
+}
+
+.group{
+  margin-bottom:28px;
+}
+
+.group h2{
+  margin:0 0 4px;
+  font-size:22px;
+  letter-spacing:-.5px;
+}
+
+.group-note{
+  margin:0 0 12px;
   color:var(--muted);
   font-size:14px;
 }
 
-.grid{
+.list{
   display:grid;
   grid-template-columns:repeat(3,1fr);
-  gap:16px;
+  gap:12px;
 }
 
-.card{
+.tool{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  min-height:68px;
+  padding:12px 14px;
   background:var(--card);
   border:1px solid var(--line);
-  border-radius:16px;
-  padding:24px;
-  transition:.18s;
+  border-radius:14px;
+  transition:.15s;
 }
 
-.card:hover{
-  transform:translateY(-3px);
-  box-shadow:0 8px 30px #10182812;
+.tool:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 24px #10182812;
   border-color:#cbd5e1;
 }
 
 .icon{
-  width:42px;
-  height:42px;
+  flex:0 0 46px;
+  height:46px;
   display:grid;
   place-items:center;
   border-radius:12px;
-  background:#eff6ff;
+  background:var(--blue-light);
   color:var(--blue);
   font-weight:800;
-  margin-bottom:18px;
+  font-size:13px;
 }
 
-.card h3{
-  margin:0 0 7px;
-  font-size:18px;
+.tool-text{
+  min-width:0;
 }
 
-.card p{
+.tool h3{
+  margin:0 0 2px;
+  font-size:16px;
+  line-height:1.3;
+}
+
+.tool p{
   margin:0;
   color:var(--muted);
-  font-size:14px;
-  line-height:1.6;
+  font-size:13px;
+  line-height:1.45;
 }
+
+.empty{
+  display:none;
+  text-align:center;
+  color:var(--muted);
+  padding:30px 0 10px;
+}
+
+/* ABOUT */
+
+.about{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:22px;
+  margin-bottom:56px;
+}
+
+.about h2{
+  margin:0 0 8px;
+  font-size:20px;
+}
+
+.about p{
+  margin:0;
+  color:var(--muted);
+  font-size:15px;
+}
+
+/* FOOTER */
 
 footer{
   background:#fff;
@@ -228,30 +319,51 @@ footer{
   width:auto;
 }
 
-@media(max-width:760px){
+/* TABLET */
+
+@media(max-width:1000px){
+
+  .list{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+/* MOBILE */
+
+@media(max-width:700px){
 
   nav{
     display:none;
   }
 
   .hero{
-    padding:56px 0 42px;
+    padding:36px 0 22px;
   }
 
   h1{
-    letter-spacing:-1.7px;
+    letter-spacing:-1.5px;
   }
 
   .hero p{
     font-size:16px;
+    margin-bottom:20px;
   }
 
-  .grid{
+  .search input{
+    height:54px;
+  }
+
+  .list{
     grid-template-columns:1fr;
+    gap:10px;
   }
 
-  .card{
-    padding:22px;
+  .group{
+    margin-bottom:22px;
+  }
+
+  .about{
+    padding:18px;
   }
 
   .foot{
@@ -280,7 +392,7 @@ footer{
 
 <main>
 
-<section class="hero" id="about">
+<section class="hero">
 
   <div class="wrap">
 
@@ -293,17 +405,27 @@ footer{
     </h1>
 
     <p>
-      Quick, straightforward calculators and utilities that give you
-      the answer without unnecessary steps.
+      Free calculators for money, dates, health and everyday maths,
+      including tools made for India such as SIP, EMI and GST.
     </p>
 
     <div class="search">
       <input
         id="search"
         type="search"
-        placeholder="Search for a tool..."
+        placeholder="Search tools, e.g. SIP, age, GST"
         aria-label="Search for a tool"
+        autocomplete="off"
       >
+    </div>
+
+    <div class="quick" id="quick">
+      <span class="quick-label">Quick links:</span>
+      <a href="./percentage-calculator/">Percentage</a>
+      <a href="./date-difference/">Date difference</a>
+      <a href="./simple-interest/">Simple interest</a>
+      <a href="./sip-calculator/">SIP</a>
+      <a href="./age-calculator/">Age</a>
     </div>
 
   </div>
@@ -314,103 +436,187 @@ footer{
 
   <div class="wrap">
 
-    <div class="head">
-      <h2>Popular tools</h2>
-      <p>Free tools, with more being added over time.</p>
+    <!-- FINANCE -->
+
+    <div class="group">
+
+      <h2>Finance</h2>
+      <p class="group-note">Interest, investments, loans and tax.</p>
+
+      <div class="list">
+
+        <a class="tool" href="./sip-calculator/" data-keywords="mutual fund investment monthly returns maturity systematic investment plan">
+          <div class="icon">₹</div>
+          <div class="tool-text">
+            <h3>SIP Calculator</h3>
+            <p>Estimate returns and future value from regular SIP investments.</p>
+          </div>
+        </a>
+
+        <a class="tool" href="./emi-calculator/" data-keywords="loan monthly payment home car personal interest instalment">
+          <div class="icon">₹</div>
+          <div class="tool-text">
+            <h3>EMI Calculator</h3>
+            <p>Estimate monthly loan payments and total interest.</p>
+          </div>
+        </a>
+
+        <a class="tool" href="./simple-interest/" data-keywords="si principal rate time interest formula">
+          <div class="icon">SI</div>
+          <div class="tool-text">
+            <h3>Simple Interest Calculator</h3>
+            <p>Calculate simple interest and the total amount.</p>
+          </div>
+        </a>
+
+        <a class="tool" href="./compound-interest/" data-keywords="ci growth savings investment returns">
+          <div class="icon">%</div>
+          <div class="tool-text">
+            <h3>Compound Interest Calculator</h3>
+            <p>Calculate compound interest and total investment growth.</p>
+          </div>
+        </a>
+
+        <a class="tool" href="./gst-calculator/" data-keywords="tax add remove inclusive exclusive india cgst sgst igst">
+          <div class="icon">GST</div>
+          <div class="tool-text">
+            <h3>GST Calculator</h3>
+            <p>Add or remove GST at 5%, 18%, 40% or a custom rate.</p>
+          </div>
+        </a>
+
+      </div>
+
     </div>
 
-    <div class="grid" id="grid">
+    <!-- EVERYDAY -->
 
-      <a class="card" href="./percentage-calculator/">
-        <div class="icon">%</div>
-        <h3>Percentage Calculator</h3>
-        <p>Calculate percentages, percentage changes, and common percentage problems.</p>
-      </a>
+    <div class="group">
 
-      <a class="card" href="./age-calculator/">
-        <div class="icon">AGE</div>
-        <h3>Age Calculator</h3>
-        <p>Calculate exact age in years, months, and days.</p>
-      </a>
+      <h2>Everyday</h2>
+      <p class="group-note">Quick answers for shopping, travel and daily maths.</p>
 
-      <a class="card" href="./bmi-calculator/">
-        <div class="icon">BMI</div>
-        <h3>BMI Calculator</h3>
-        <p>Calculate BMI from height and weight.</p>
-      </a>
+      <div class="list">
 
-      <a class="card" href="./discount-calculator/">
-        <div class="icon">%</div>
-        <h3>Discount Calculator</h3>
-        <p>Find sale prices, savings, and percentage discounts.</p>
-      </a>
+        <a class="tool" href="./percentage-calculator/" data-keywords="percent kitna hoga ka percentage increase decrease change">
+          <div class="icon">%</div>
+          <div class="tool-text">
+            <h3>Percentage Calculator</h3>
+            <p>Calculate percentages, percentage changes, and common percentage problems.</p>
+          </div>
+        </a>
 
-      <a class="card" href="./emi-calculator/">
-        <div class="icon">₹</div>
-        <h3>EMI Calculator</h3>
-        <p>Estimate monthly loan payments and total interest.</p>
-      </a>
+        <a class="tool" href="./discount-calculator/" data-keywords="sale price savings offer off">
+          <div class="icon">%</div>
+          <div class="tool-text">
+            <h3>Discount Calculator</h3>
+            <p>Find sale prices, savings, and percentage discounts.</p>
+          </div>
+        </a>
 
-      <a class="card" href="./gst-calculator/">
-        <div class="icon">GST</div>
-        <h3>GST Calculator</h3>
-        <p>Calculate GST amounts and prices including or excluding GST.</p>
-      </a>
+        <a class="tool" href="./tip-calculator/" data-keywords="tip calculator split bill restaurant share people">
+          <div class="icon">TIP</div>
+          <div class="tool-text">
+            <h3>Bill Splitter</h3>
+            <p>Split a bill between people and add a tip.</p>
+          </div>
+        </a>
 
-      <a class="card" href="./tip-calculator/">
-        <div class="icon">TIP</div>
-        <h3>Tip Calculator</h3>
-        <p>Calculate tips and split a bill between people.</p>
-      </a>
+        <a class="tool" href="./fuel-cost/" data-keywords="petrol diesel trip journey mileage km litre travel">
+          <div class="icon">₹</div>
+          <div class="tool-text">
+            <h3>Fuel Cost Calculator</h3>
+            <p>Estimate fuel costs for a journey using distance and mileage.</p>
+          </div>
+        </a>
 
-      <a class="card" href="./unit-converter/">
-        <div class="icon">↔</div>
-        <h3>Unit Converter</h3>
-        <p>Convert common units of length, weight, and temperature.</p>
-      </a>
+        <a class="tool" href="./unit-converter/" data-keywords="convert length weight temperature kg lb cm inch celsius fahrenheit">
+          <div class="icon">↔</div>
+          <div class="tool-text">
+            <h3>Unit Converter</h3>
+            <p>Convert common units of length, weight, and temperature.</p>
+          </div>
+        </a>
 
-      <a class="card" href="./word-counter/">
-        <div class="icon">Aa</div>
-        <h3>Word &amp; Character Counter</h3>
-        <p>Count words, characters, sentences, and paragraphs instantly.</p>
-      </a>
+      </div>
 
-      <a class="card" href="./case-converter/">
-        <div class="icon">Aa</div>
-        <h3>Case Converter</h3>
-        <p>Convert text to uppercase, lowercase, title case, and more.</p>
-      </a>
+    </div>
 
-      <a class="card" href="./compound-interest/">
-        <div class="icon">%</div>
-        <h3>Compound Interest Calculator</h3>
-        <p>Calculate compound interest and total investment growth.</p>
-      </a>
+    <!-- DATES AND HEALTH -->
 
-      <a class="card" href="./date-difference/">
-        <div class="icon">DATE</div>
-        <h3>Date Difference Calculator</h3>
-        <p>Calculate the difference between two dates.</p>
-      </a>
+    <div class="group">
 
-      <a class="card" href="./fuel-cost/">
-        <div class="icon">₹</div>
-        <h3>Fuel Cost Calculator</h3>
-        <p>Estimate fuel costs for a journey using distance and mileage.</p>
-      </a>
+      <h2>Dates &amp; health</h2>
+      <p class="group-note">Ages, date gaps and body measurements.</p>
 
-      <a class="card" href="./simple-interest/">
-        <div class="icon">SI</div>
-        <h3>Simple Interest Calculator</h3>
-        <p>Calculate simple interest and the total amount.</p>
-      </a>
+      <div class="list">
 
-      <a class="card" href="./sip-calculator/">
-        <div class="icon">₹</div>
-        <h3>SIP Calculator</h3>
-        <p>Estimate returns and future value from regular SIP investments.</p>
-      </a>
+        <a class="tool" href="./age-calculator/" data-keywords="birthday date of birth years months days how old">
+          <div class="icon">AGE</div>
+          <div class="tool-text">
+            <h3>Age Calculator</h3>
+            <p>Calculate exact age in years, months, and days.</p>
+          </div>
+        </a>
 
+        <a class="tool" href="./date-difference/" data-keywords="days between two dates duration gap">
+          <div class="icon">DATE</div>
+          <div class="tool-text">
+            <h3>Date Difference Calculator</h3>
+            <p>Calculate the days and time between two dates.</p>
+          </div>
+        </a>
+
+        <a class="tool" href="./bmi-calculator/" data-keywords="body mass index height weight health">
+          <div class="icon">BMI</div>
+          <div class="tool-text">
+            <h3>BMI Calculator</h3>
+            <p>Calculate BMI from height and weight.</p>
+          </div>
+        </a>
+
+      </div>
+
+    </div>
+
+    <!-- TEXT -->
+
+    <div class="group">
+
+      <h2>Text tools</h2>
+      <p class="group-note">Count and change text instantly.</p>
+
+      <div class="list">
+
+        <a class="tool" href="./word-counter/" data-keywords="characters sentences paragraphs count length">
+          <div class="icon">Aa</div>
+          <div class="tool-text">
+            <h3>Word &amp; Character Counter</h3>
+            <p>Count words, characters, sentences, and paragraphs instantly.</p>
+          </div>
+        </a>
+
+        <a class="tool" href="./case-converter/" data-keywords="uppercase lowercase title case sentence text">
+          <div class="icon">Aa</div>
+          <div class="tool-text">
+            <h3>Case Converter</h3>
+            <p>Convert text to uppercase, lowercase, title case, and more.</p>
+          </div>
+        </a>
+
+      </div>
+
+    </div>
+
+    <p class="empty" id="empty">No tools match your search. Try a different word.</p>
+
+    <div class="about" id="about">
+      <h2>About Utility Tools</h2>
+      <p>
+        Utility Tools is a small collection of free online calculators.
+        There is no sign-up, and new tools are added over time. Have a
+        suggestion? Use the Contact link below.
+      </p>
     </div>
 
   </div>
@@ -450,18 +656,35 @@ footer{
 
 <script>
 const input = document.getElementById('search');
-const cards = [...document.querySelectorAll('.card')];
+const tools = [...document.querySelectorAll('.tool')];
+const groups = [...document.querySelectorAll('.group')];
+const quick = document.getElementById('quick');
+const empty = document.getElementById('empty');
 
 input.addEventListener('input', () => {
 
   const q = input.value.toLowerCase().trim();
 
-  cards.forEach(card => {
-    card.style.display =
-      card.textContent.toLowerCase().includes(q)
-      ? ''
-      : 'none';
+  tools.forEach(tool => {
+    const text = (tool.textContent + ' ' + (tool.dataset.keywords || '')).toLowerCase();
+    tool.style.display = text.includes(q) ? '' : 'none';
   });
+
+  let anyVisible = false;
+
+  groups.forEach(group => {
+    const visible = [...group.querySelectorAll('.tool')]
+      .some(tool => tool.style.display !== 'none');
+
+    group.style.display = visible ? '' : 'none';
+
+    if(visible){
+      anyVisible = true;
+    }
+  });
+
+  empty.style.display = anyVisible ? 'none' : 'block';
+  quick.style.display = q ? 'none' : '';
 
 });
 </script>
