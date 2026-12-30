@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 
-<meta name="description" content="Free GST calculator for India. Calculate GST amount, total price including GST, and original price before GST. Supports 5%, 12%, 18%, and 28% GST rates.">
+<meta name="description" content="Free GST calculator for India. Add or remove GST at 5%, 18% or 40%, or enter a custom rate. Shows GST amount, price before GST, total price and CGST/SGST split with step-by-step working.">
 
 <meta name="google-site-verification" content="QxPjoJB8AlcNWDkujc1nF5abSkH8GgDbswVTqJ_wzo0">
 
@@ -22,7 +22,6 @@
 }
 
 *{box-sizing:border-box}
-
 html{scroll-behavior:smooth}
 
 body{
@@ -33,84 +32,23 @@ body{
   line-height:1.6;
 }
 
-a{
-  text-decoration:none;
-  color:inherit;
-}
-
-.wrap{
-  width:calc(100% - 24px);
-  max-width:900px;
-  margin:auto;
-}
+a{text-decoration:none;color:inherit}
+.wrap{width:calc(100% - 24px);max-width:900px;margin:auto}
 
 /* HEADER */
-
-header{
-  background:#fff;
-  border-bottom:1px solid var(--line);
-  position:sticky;
-  top:0;
-  z-index:10;
-}
-
-.nav{
-  min-height:64px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:20px;
-}
-
-.logo{
-  font-size:19px;
-  font-weight:800;
-}
-
-.logo span{
-  color:var(--blue);
-}
-
-.back{
-  color:var(--muted);
-  font-size:14px;
-  font-weight:600;
-}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.nav{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:19px;font-weight:800}
+.logo span{color:var(--blue)}
+.back{color:var(--muted);font-size:14px;font-weight:600}
 
 /* HERO */
-
-.hero{
-  text-align:center;
-  padding:48px 0 30px;
-}
-
-.tag{
-  display:inline-block;
-  background:var(--blue-light);
-  color:var(--blue);
-  padding:6px 12px;
-  border-radius:999px;
-  font-size:13px;
-  font-weight:700;
-  margin-bottom:16px;
-}
-
-h1{
-  margin:0 auto 12px;
-  font-size:clamp(34px,6vw,52px);
-  line-height:1.08;
-  letter-spacing:-2px;
-}
-
-.hero p{
-  max-width:650px;
-  margin:0 auto;
-  color:var(--muted);
-  font-size:17px;
-}
+.hero{text-align:center;padding:48px 0 30px}
+.tag{display:inline-block;background:var(--blue-light);color:var(--blue);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;margin-bottom:16px}
+h1{margin:0 auto 12px;font-size:clamp(34px,6vw,52px);line-height:1.08;letter-spacing:-2px}
+.hero p{max-width:650px;margin:0 auto;color:var(--muted);font-size:17px}
 
 /* CALCULATOR */
-
 .calculator{
   background:var(--card);
   border:1px solid var(--line);
@@ -120,12 +58,7 @@ h1{
   box-shadow:0 4px 20px rgba(16,24,40,.04);
 }
 
-.mode-buttons{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:10px;
-  margin-bottom:22px;
-}
+.mode-buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
 
 .mode-buttons button{
   height:46px;
@@ -133,20 +66,15 @@ h1{
   background:#fff;
   color:var(--blue);
   border:1px solid var(--line);
-}
-
-.mode-buttons button.active{
-  background:var(--blue);
-  color:#fff;
-  border-color:var(--blue);
-}
-
-label{
-  display:block;
-  margin-bottom:7px;
-  font-size:14px;
+  border-radius:10px;
+  font-size:15px;
   font-weight:700;
+  cursor:pointer;
 }
+
+.mode-buttons button.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+label{display:block;margin-bottom:7px;font-size:14px;font-weight:700}
 
 input,
 select{
@@ -157,15 +85,16 @@ select{
   border:1px solid #d0d5dd;
   border-radius:10px;
   background:#fff;
+  color:var(--text);
   font-size:16px;
+  font-family:inherit;
   outline:none;
 }
 
 input:focus,
-select:focus{
-  border-color:var(--blue);
-  box-shadow:0 0 0 3px rgba(37,99,235,.10);
-}
+select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.10)}
+
+#customWrap{display:none}
 
 .calculate{
   width:100%;
@@ -179,37 +108,27 @@ select:focus{
   cursor:pointer;
 }
 
-.calculate:hover{
-  opacity:.94;
-}
+.calculate:hover{opacity:.94}
 
-.result{
-  margin-top:15px;
-  padding:17px;
-  border-radius:11px;
-  background:var(--blue-light);
-  color:var(--text);
-  text-align:center;
-}
+.result{margin-top:15px;padding:17px;border-radius:11px;background:var(--blue-light);color:var(--text);text-align:center}
+.result strong{display:block;font-size:25px;margin-bottom:4px}
+.result span{display:block;color:var(--muted);font-size:14px;line-height:1.8}
 
-.result strong{
-  display:block;
-  font-size:25px;
-  margin-bottom:4px;
-}
-
-.result span{
-  display:block;
+.steps{
+  margin-top:12px;
+  padding-top:12px;
+  border-top:1px solid #bfdbfe;
+  text-align:left;
   color:var(--muted);
   font-size:14px;
   line-height:1.8;
+  overflow-wrap:anywhere;
 }
+
+.steps b{display:block;color:var(--text);margin-bottom:2px}
 
 /* CONTENT */
-
-.content{
-  padding-bottom:45px;
-}
+.content{padding-bottom:45px}
 
 .content-section{
   background:#fff;
@@ -219,21 +138,9 @@ select:focus{
   margin-bottom:16px;
 }
 
-.content-section h2{
-  margin:0 0 12px;
-  font-size:24px;
-  letter-spacing:-.5px;
-}
-
-.content-section h3{
-  margin:22px 0 7px;
-  font-size:18px;
-}
-
-.content-section p{
-  margin:0 0 13px;
-  color:#475467;
-}
+.content-section h2{margin:0 0 12px;font-size:24px;letter-spacing:-.5px}
+.content-section h3{margin:22px 0 7px;font-size:18px}
+.content-section p{margin:0 0 13px;color:#475467}
 
 .formula{
   padding:14px;
@@ -243,152 +150,64 @@ select:focus{
   background:#f8fafc;
   text-align:center;
   font-weight:700;
+  overflow-wrap:anywhere;
 }
 
 /* EXAMPLES */
+.example{padding:14px 0;border-top:1px solid var(--line)}
+.example:first-of-type{border-top:0}
 
-.example{
-  padding:14px 0;
-  border-top:1px solid var(--line);
-}
-
-.example:first-of-type{
-  border-top:0;
-}
-
-.example strong{
-  display:block;
-  margin-bottom:4px;
-}
+/* only the example heading is a block, not bold text inside sentences */
+.example > strong{display:block;margin-bottom:4px}
+.example p{margin:0 0 6px}
 
 /* FAQ */
-
-.faq{
-  border-top:1px solid var(--line);
-}
-
-.faq:first-of-type{
-  border-top:0;
-}
+.faq{border-top:1px solid var(--line)}
+.faq:first-of-type{border-top:0}
 
 .faq button{
+  width:100%;
   height:auto;
   margin:0;
   padding:16px 0;
+  border:0;
+  border-radius:0;
   background:none;
   color:var(--text);
   text-align:left;
   font-size:15px;
+  font-weight:700;
   display:flex;
   justify-content:space-between;
   align-items:center;
+  cursor:pointer;
 }
 
-.faq button span:last-child{
-  color:var(--muted);
-  font-size:19px;
-}
-
-.answer{
-  display:none;
-  padding:0 0 16px;
-  color:var(--muted);
-  font-size:14px;
-}
-
-.faq.open .answer{
-  display:block;
-}
+.faq button span:last-child{color:var(--muted);font-size:19px;flex-shrink:0;margin-left:15px}
+.answer{display:none;padding:0 0 16px;color:var(--muted);font-size:14px}
+.faq.open .answer{display:block}
 
 /* RELATED */
-
-.related{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:12px;
-}
-
-.related a{
-  background:var(--blue-light);
-  color:var(--blue);
-  padding:14px;
-  border-radius:11px;
-  text-align:center;
-  font-size:14px;
-  font-weight:700;
-}
-
-.related a:hover{
-  background:#dbeafe;
-}
+.related{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.related a{background:var(--blue-light);color:var(--blue);padding:14px;border-radius:11px;text-align:center;font-size:14px;font-weight:700}
+.related a:hover{background:#dbeafe}
 
 /* FOOTER */
-
-footer{
-  background:#fff;
-  border-top:1px solid var(--line);
-  padding:28px 0;
-  color:var(--muted);
-  font-size:13px;
-}
-
-.foot{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:20px;
-  flex-wrap:wrap;
-}
-
-.links{
-  display:flex;
-  gap:18px;
-  flex-wrap:wrap;
-}
-
-.links a:hover{
-  color:var(--blue);
-}
+footer{background:#fff;border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.links{display:flex;gap:18px;flex-wrap:wrap}
+.links a:hover{color:var(--blue)}
 
 /* MOBILE */
-
 @media(max-width:700px){
-
-  .hero{
-    padding:40px 0 25px;
-  }
-
-  h1{
-    font-size:36px;
-    letter-spacing:-1.5px;
-  }
-
-  .hero p{
-    font-size:16px;
-  }
-
-  .calculator,
-  .content-section{
-    padding:20px;
-    border-radius:15px;
-  }
-
-  .mode-buttons{
-    grid-template-columns:1fr;
-  }
-
-  .related{
-    grid-template-columns:1fr;
-  }
-
-  .foot{
-    flex-direction:column;
-    align-items:flex-start;
-  }
-
-  .links{
-    gap:12px;
-  }
+  .hero{padding:40px 0 25px}
+  h1{font-size:36px;letter-spacing:-1.5px}
+  .hero p{font-size:16px}
+  .calculator,.content-section{padding:20px;border-radius:15px}
+  .mode-buttons{grid-template-columns:1fr}
+  .related{grid-template-columns:1fr}
+  .foot{flex-direction:column;align-items:flex-start}
+  .links{gap:12px}
 }
 </style>
 </head>
@@ -396,512 +215,411 @@ footer{
 <body>
 
 <header>
-  <div class="wrap nav">
-
-    <a href="../" class="logo">
-      Utility<span>Tools</span>
-    </a>
-
-    <a href="../" class="back">
-      ← All tools
-    </a>
-
-  </div>
+<div class="wrap nav">
+  <a href="../" class="logo">Utility<span>Tools</span></a>
+  <a href="../" class="back">← All tools</a>
+</div>
 </header>
 
 <main>
 
 <section class="hero">
-
-  <div class="wrap">
-
-    <div class="tag">
-      Free • Fast • No sign-up
-    </div>
-
-    <h1>GST Calculator</h1>
-
-    <p>
-      Calculate GST amounts, prices including GST, and prices before GST using common GST rates in India.
-    </p>
-
-  </div>
-
+<div class="wrap">
+  <div class="tag">Free • Fast • No sign-up</div>
+  <h1>GST Calculator</h1>
+  <p>
+    Add or remove GST at the current rates in India (5%, 18% and 40%),
+    or enter your own rate, with the working shown step by step.
+  </p>
+</div>
 </section>
-
 
 <section>
-
 <div class="wrap">
+<div class="calculator">
 
-  <div class="calculator">
+  <div class="mode-buttons">
+    <button id="addBtn" class="active" onclick="setMode('add')">Add GST</button>
+    <button id="removeBtn" onclick="setMode('remove')">Remove GST</button>
+  </div>
 
-    <div class="mode-buttons">
+  <label for="amount">Amount (₹)</label>
+  <input type="number" id="amount" placeholder="e.g. 1000" min="0" step="any" inputmode="decimal">
 
-      <button
-        id="addBtn"
-        class="active"
-        onclick="setMode('add')">
-        Add GST
-      </button>
+  <label for="gstRate">GST rate</label>
+  <select id="gstRate" onchange="onRateChange()">
+    <option value="5">5%</option>
+    <option value="18" selected>18%</option>
+    <option value="40">40%</option>
+    <option value="custom">Custom rate…</option>
+  </select>
 
-      <button
-        id="removeBtn"
-        onclick="setMode('remove')">
-        Remove GST
-      </button>
+  <div id="customWrap">
+    <label for="customRate">Custom GST rate (%)</label>
+    <input type="number" id="customRate" placeholder="e.g. 12" min="0" max="100" step="any" inputmode="decimal">
+  </div>
 
-    </div>
+  <button class="calculate" onclick="calculateGST()">Calculate GST</button>
 
-
-    <label for="amount">
-      Amount (₹)
-    </label>
-
-    <input
-      type="number"
-      id="amount"
-      placeholder="e.g. 1000"
-      min="0"
-      step="any"
-      inputmode="decimal"
-    >
-
-
-    <label for="gstRate">
-      GST rate
-    </label>
-
-    <select id="gstRate">
-      <option value="5">5%</option>
-      <option value="12">12%</option>
-      <option value="18" selected>18%</option>
-      <option value="28">28%</option>
-    </select>
-
-
-    <button
-      class="calculate"
-      onclick="calculateGST()">
-      Calculate GST
-    </button>
-
-
-    <div class="result" id="result">
-
-      <strong>Your result</strong>
-
-      <span>
-        Enter an amount and GST rate above.
-      </span>
-
-    </div>
-
+  <div class="result" id="result">
+    <strong>Your result</strong>
+    <span>Enter an amount and GST rate above.</span>
   </div>
 
 </div>
-
+</div>
 </section>
 
-
 <section class="content">
-
 <div class="wrap">
 
+<!-- HOW IT WORKS -->
+<div class="content-section">
 
-  <!-- HOW IT WORKS -->
+  <h2>How the GST calculator works</h2>
 
-  <div class="content-section">
+  <p>
+    GST, or Goods and Services Tax, is a tax applied to the supply
+    of goods and services in India. This calculator can calculate GST
+    both by adding GST to a price and by removing GST from a
+    GST-inclusive price.
+  </p>
 
-    <h2>How the GST calculator works</h2>
+  <h3>Adding GST</h3>
 
-    <p>
-      GST, or Goods and Services Tax, is a tax applied to the supply
-      of goods and services in India. This calculator can calculate GST
-      both by adding GST to a price and by removing GST from a
-      GST-inclusive price.
-    </p>
+  <p>
+    When you have a price before GST, the GST amount is calculated
+    using the GST rate and then added to the original price.
+  </p>
 
-    <h3>Adding GST</h3>
+  <div class="formula">GST Amount = Price × (GST Rate ÷ 100)</div>
 
-    <p>
-      When you have a price before GST, the GST amount is calculated
-      using the GST rate and then added to the original price.
-    </p>
+  <div class="formula">Total Price = Price + GST Amount</div>
 
-    <div class="formula">
-      GST Amount = Price × (GST Rate ÷ 100)
-    </div>
+  <h3>Removing GST</h3>
 
-    <div class="formula">
-      Total Price = Price + GST Amount
-    </div>
+  <p>
+    When the amount already includes GST, the pre-GST price can be
+    calculated by dividing the total by one plus the GST rate.
+  </p>
 
-    <h3>Removing GST</h3>
+  <div class="formula">Price Before GST = Inclusive Price ÷ (1 + GST Rate ÷ 100)</div>
 
-    <p>
-      When the amount already includes GST, the pre-GST price can be
-      calculated by dividing the total by one plus the GST rate.
-    </p>
+  <h3>CGST, SGST and IGST</h3>
 
-    <div class="formula">
-      Price Before GST = Inclusive Price ÷ (1 + GST Rate ÷ 100)
-    </div>
+  <p>
+    For a sale within one state, the GST is split equally into CGST
+    (central) and SGST (state). For example, 18% GST is 9% CGST plus
+    9% SGST. For a sale between states, the full GST is charged as IGST.
+    The calculator shows this split in the result.
+  </p>
 
+</div>
+
+<!-- EXAMPLES -->
+<div class="content-section">
+
+  <h2>GST examples</h2>
+
+  <div class="example">
+    <strong>18% GST on ₹1,000</strong>
+    <p>GST = ₹1,000 × 18 ÷ 100 = <strong>₹180</strong>.</p>
+    <p>Total price including GST = ₹1,000 + ₹180 = <strong>₹1,180</strong>.</p>
   </div>
 
-
-  <!-- EXAMPLES -->
-
-  <div class="content-section">
-
-    <h2>GST examples</h2>
-
-    <div class="example">
-
-      <strong>18% GST on ₹1,000</strong>
-
-      <p>
-        GST = ₹1,000 × 18% = <strong>₹180</strong>.
-        The total price including GST is <strong>₹1,180</strong>.
-      </p>
-
-    </div>
-
-    <div class="example">
-
-      <strong>5% GST on ₹2,000</strong>
-
-      <p>
-        GST = ₹2,000 × 5% = <strong>₹100</strong>.
-        The total price including GST is <strong>₹2,100</strong>.
-      </p>
-
-    </div>
-
-    <div class="example">
-
-      <strong>Removing 18% GST from ₹1,180</strong>
-
-      <p>
-        The price before GST is <strong>₹1,000</strong> and the GST
-        component is <strong>₹180</strong>.
-      </p>
-
-    </div>
-
+  <div class="example">
+    <strong>5% GST on ₹2,000</strong>
+    <p>GST = ₹2,000 × 5 ÷ 100 = <strong>₹100</strong>.</p>
+    <p>Total price including GST = ₹2,000 + ₹100 = <strong>₹2,100</strong>.</p>
   </div>
 
-
-  <!-- COMMON RATES -->
-
-  <div class="content-section">
-
-    <h2>Common GST rates</h2>
-
-    <p>
-      The calculator includes several commonly used GST rates:
-    </p>
-
-    <p>
-      <strong>5%</strong> &nbsp; • &nbsp;
-      <strong>12%</strong> &nbsp; • &nbsp;
-      <strong>18%</strong> &nbsp; • &nbsp;
-      <strong>28%</strong>
-    </p>
-
-    <p>
-      The applicable GST rate depends on the specific goods or services
-      and applicable tax rules. Always confirm the correct rate for
-      your particular transaction.
-    </p>
-
+  <div class="example">
+    <strong>40% GST on ₹10,000</strong>
+    <p>GST = ₹10,000 × 40 ÷ 100 = <strong>₹4,000</strong>.</p>
+    <p>Total price including GST = ₹10,000 + ₹4,000 = <strong>₹14,000</strong>.</p>
   </div>
 
-
-  <!-- FAQ -->
-
-  <div class="content-section">
-
-    <h2>Frequently asked questions</h2>
-
-    <div class="faq">
-
-      <button onclick="toggleFaq(this)">
-        <span>How do I calculate GST?</span>
-        <span>+</span>
-      </button>
-
-      <div class="answer">
-        Multiply the price before GST by the GST percentage divided by 100.
-        Add the resulting GST amount to the original price to get the
-        GST-inclusive price.
-      </div>
-
-    </div>
-
-
-    <div class="faq">
-
-      <button onclick="toggleFaq(this)">
-        <span>How do I remove GST from a price?</span>
-        <span>+</span>
-      </button>
-
-      <div class="answer">
-        Divide the GST-inclusive price by 1 plus the GST rate divided by 100.
-        The difference between the inclusive price and the pre-GST price
-        is the GST amount.
-      </div>
-
-    </div>
-
-
-    <div class="faq">
-
-      <button onclick="toggleFaq(this)">
-        <span>What GST rates does this calculator support?</span>
-        <span>+</span>
-      </button>
-
-      <div class="answer">
-        The calculator currently supports 5%, 12%, 18%, and 28% GST rates.
-      </div>
-
-    </div>
-
-
-    <div class="faq">
-
-      <button onclick="toggleFaq(this)">
-        <span>Does GST apply to every product at the same rate?</span>
-        <span>+</span>
-      </button>
-
-      <div class="answer">
-        No. GST rates vary depending on the goods or services and the
-        applicable tax classification.
-      </div>
-
-    </div>
-
+  <div class="example">
+    <strong>Removing 18% GST from ₹1,180</strong>
+    <p>Price before GST = ₹1,180 ÷ 1.18 = <strong>₹1,000</strong>.</p>
+    <p>The GST component = ₹1,180 − ₹1,000 = <strong>₹180</strong>.</p>
   </div>
 
-
-  <!-- RELATED -->
-
-  <div class="content-section">
-
-    <h2>Related calculators</h2>
-
-    <div class="related">
-
-      <a href="../percentage-calculator/">
-        Percentage Calculator
-      </a>
-
-      <a href="../discount-calculator/">
-        Discount Calculator
-      </a>
-
-      <a href="../emi-calculator/">
-        EMI Calculator
-      </a>
-
-    </div>
-
+  <div class="example">
+    <strong>Removing 5% GST from ₹2,100</strong>
+    <p>Price before GST = ₹2,100 ÷ 1.05 = <strong>₹2,000</strong>.</p>
+    <p>The GST component = ₹2,100 − ₹2,000 = <strong>₹100</strong>.</p>
   </div>
 
 </div>
 
+<!-- COMMON RATES -->
+<div class="content-section">
+
+  <h2>Current GST rates in India</h2>
+
+  <p>
+    The calculator offers the main rates in use today:
+  </p>
+
+  <p>
+    <strong>5%</strong> &nbsp; • &nbsp;
+    <strong>18%</strong> &nbsp; • &nbsp;
+    <strong>40%</strong>
+  </p>
+
+  <p>
+    The 12% and 28% slabs were removed from 22 September 2025. Most
+    goods and services that were taxed at 12% moved to 5%, most that were
+    taxed at 28% moved to 18%, and a 40% rate applies to a small set of
+    luxury and sin goods. A few special rates also exist, such as 3% on
+    gold, and some items are nil-rated or exempt.
+  </p>
+
+  <p>
+    If you are checking an older invoice, a special-rate item, or any
+    rate not listed, choose "Custom rate" and enter it yourself. The
+    applicable rate depends on the specific goods or services, so always
+    confirm the correct rate for your transaction on the official GST
+    portal or with a tax professional.
+  </p>
+
+</div>
+
+<!-- FAQ -->
+<div class="content-section">
+
+  <h2>Frequently asked questions</h2>
+
+  <div class="faq">
+    <button onclick="toggleFaq(this)"><span>How do I calculate GST?</span><span>+</span></button>
+    <div class="answer">
+      Multiply the price before GST by the GST percentage divided by 100.
+      Add the resulting GST amount to the original price to get the
+      GST-inclusive price. For example, 18% GST on ₹1,000 is ₹180, so the
+      total is ₹1,180.
+    </div>
+  </div>
+
+  <div class="faq">
+    <button onclick="toggleFaq(this)"><span>How do I remove GST from a price?</span><span>+</span></button>
+    <div class="answer">
+      Divide the GST-inclusive price by 1 plus the GST rate divided by 100.
+      The difference between the inclusive price and the pre-GST price
+      is the GST amount. For example, ₹1,180 at 18% GST gives ₹1,000 before GST.
+    </div>
+  </div>
+
+  <div class="faq">
+    <button onclick="toggleFaq(this)"><span>What GST rates does this calculator support?</span><span>+</span></button>
+    <div class="answer">
+      It offers the current 5%, 18% and 40% rates, plus a custom rate box
+      for any other rate, such as an older 12% or 28% invoice.
+    </div>
+  </div>
+
+  <div class="faq">
+    <button onclick="toggleFaq(this)"><span>What happened to the 12% and 28% GST rates?</span><span>+</span></button>
+    <div class="answer">
+      From 22 September 2025, the 12% and 28% slabs were removed. Most items
+      moved to 5% or 18%, and a 40% rate applies to a small set of luxury and
+      sin goods. Use the custom rate option if you need to calculate GST on an
+      older bill.
+    </div>
+  </div>
+
+  <div class="faq">
+    <button onclick="toggleFaq(this)"><span>What are CGST, SGST and IGST?</span><span>+</span></button>
+    <div class="answer">
+      For a sale within the same state, GST is split equally into CGST and SGST.
+      For a sale between two states, the whole amount is charged as IGST. The
+      total GST is the same either way.
+    </div>
+  </div>
+
+  <div class="faq">
+    <button onclick="toggleFaq(this)"><span>Does GST apply to every product at the same rate?</span><span>+</span></button>
+    <div class="answer">
+      No. GST rates vary depending on the goods or services and the
+      applicable tax classification.
+    </div>
+  </div>
+
+</div>
+
+<!-- RELATED -->
+<div class="content-section">
+
+  <h2>Related calculators</h2>
+
+  <div class="related">
+    <a href="../percentage-calculator/">Percentage Calculator</a>
+    <a href="../discount-calculator/">Discount Calculator</a>
+    <a href="../emi-calculator/">EMI Calculator</a>
+  </div>
+
+</div>
+
+</div>
 </section>
 
 </main>
 
-
 <footer>
-
 <div class="wrap foot">
-
-  <div>
-    © 2026 Utility Tools
-  </div>
-
+  <div>© 2026 Utility Tools</div>
   <div class="links">
     <a href="../about/">About</a>
     <a href="../privacy-policy/">Privacy</a>
     <a href="../terms/">Terms</a>
     <a href="../contact/">Contact</a>
   </div>
-
 </div>
-
 </footer>
-
 
 <script>
 
 let mode = "add";
 
-
 function setMode(selectedMode){
 
   mode = selectedMode;
 
-  const addBtn =
-    document.getElementById("addBtn");
-
-  const removeBtn =
-    document.getElementById("removeBtn");
-
+  const addBtn = document.getElementById("addBtn");
+  const removeBtn = document.getElementById("removeBtn");
 
   if(mode === "add"){
-
     addBtn.classList.add("active");
     removeBtn.classList.remove("active");
-
   }else{
-
     addBtn.classList.remove("active");
     removeBtn.classList.add("active");
-
   }
-
 
   document.getElementById("result").innerHTML =
     "<strong>Your result</strong>" +
     "<span>Enter an amount and GST rate above.</span>";
 }
 
-
-function calculateGST(){
-
-  const amount =
-    parseFloat(
-      document.getElementById("amount").value
-    );
-
-  const rate =
-    parseFloat(
-      document.getElementById("gstRate").value
-    );
-
-  const result =
-    document.getElementById("result");
-
-
-  if(
-    !Number.isFinite(amount) ||
-    amount < 0 ||
-    !Number.isFinite(rate)
-  ){
-
-    result.innerHTML =
-      "<strong>Enter valid values</strong>" +
-      "<span>Please enter a valid amount.</span>";
-
-    return;
-  }
-
-
-  let gstAmount;
-  let originalAmount;
-  let finalAmount;
-
-
-  if(mode === "add"){
-
-    gstAmount =
-      amount * rate / 100;
-
-    originalAmount =
-      amount;
-
-    finalAmount =
-      amount + gstAmount;
-
-  }else{
-
-    finalAmount =
-      amount;
-
-    originalAmount =
-      amount / (1 + rate / 100);
-
-    gstAmount =
-      amount - originalAmount;
-
-  }
-
-
-  result.innerHTML =
-    "<strong>GST: " +
-    formatCurrency(gstAmount) +
-    "</strong>" +
-
-    "<span>" +
-
-    "Price before GST: " +
-    formatCurrency(originalAmount) +
-
-    "<br>" +
-
-    "Total price: " +
-    formatCurrency(finalAmount) +
-
-    "</span>";
+function onRateChange(){
+  const isCustom = document.getElementById("gstRate").value === "custom";
+  document.getElementById("customWrap").style.display = isCustom ? "block" : "none";
 }
 
+function getRate(){
+  const value = document.getElementById("gstRate").value;
+
+  if(value === "custom"){
+    const custom = document.getElementById("customRate").value;
+    return custom === "" ? NaN : parseFloat(custom);
+  }
+
+  return parseFloat(value);
+}
 
 function formatCurrency(number){
-
   return number.toLocaleString("en-IN",{
     style:"currency",
     currency:"INR",
     maximumFractionDigits:2
   });
-
 }
 
+function fmt(number, digits){
+  return number.toLocaleString("en-IN",{
+    maximumFractionDigits:digits
+  });
+}
 
-function toggleFaq(button){
+function calculateGST(){
 
-  const faq =
-    button.parentElement;
+  const amount = parseFloat(document.getElementById("amount").value);
+  const rate = getRate();
+  const result = document.getElementById("result");
 
-  const isOpen =
-    faq.classList.contains("open");
+  if(!Number.isFinite(amount) || amount < 0){
+    result.innerHTML =
+      "<strong>Enter valid values</strong>" +
+      "<span>Please enter a valid amount.</span>";
+    return;
+  }
 
+  if(!Number.isFinite(rate) || rate < 0 || rate > 100){
+    result.innerHTML =
+      "<strong>Enter a valid GST rate</strong>" +
+      "<span>The rate must be between 0 and 100.</span>";
+    return;
+  }
 
-  document
-    .querySelectorAll(".faq")
-    .forEach(item => {
+  let gstAmount;
+  let originalAmount;
+  let finalAmount;
+  let steps;
 
-      item.classList.remove("open");
+  if(mode === "add"){
 
-      const symbol =
-        item.querySelector("button span:last-child");
+    gstAmount = amount * rate / 100;
+    originalAmount = amount;
+    finalAmount = amount + gstAmount;
 
-      if(symbol){
-        symbol.textContent = "+";
-      }
+    steps =
+      "Step 1: GST = " + fmt(amount, 2) + " × " + fmt(rate, 4) +
+      " ÷ 100 = " + formatCurrency(gstAmount) + "<br>" +
+      "Step 2: Total = " + fmt(amount, 2) + " + " + fmt(gstAmount, 2) +
+      " = " + formatCurrency(finalAmount);
 
-    });
+  }else{
 
+    finalAmount = amount;
+    originalAmount = amount / (1 + rate / 100);
+    gstAmount = amount - originalAmount;
 
-  if(!isOpen){
-
-    faq.classList.add("open");
-
-    const symbol =
-      button.querySelector("span:last-child");
-
-    if(symbol){
-      symbol.textContent = "−";
-    }
+    steps =
+      "Step 1: Price before GST = " + fmt(amount, 2) +
+      " ÷ (1 + " + fmt(rate, 4) + " ÷ 100) = " + fmt(amount, 2) +
+      " ÷ " + fmt(1 + rate / 100, 6) + " = " + formatCurrency(originalAmount) + "<br>" +
+      "Step 2: GST = " + fmt(amount, 2) + " − " + fmt(originalAmount, 2) +
+      " = " + formatCurrency(gstAmount);
 
   }
 
+  const half = gstAmount / 2;
+
+  const split =
+    "Split: CGST " + fmt(rate / 2, 4) + "% = " + formatCurrency(half) +
+    " + SGST " + fmt(rate / 2, 4) + "% = " + formatCurrency(half) +
+    " (sale within a state), or IGST " + fmt(rate, 4) + "% = " +
+    formatCurrency(gstAmount) + " (sale between states)";
+
+  result.innerHTML =
+    "<strong>GST: " + formatCurrency(gstAmount) + "</strong>" +
+    "<span>" +
+      "Price before GST: " + formatCurrency(originalAmount) + "<br>" +
+      "Total price: " + formatCurrency(finalAmount) +
+    "</span>" +
+    "<div class=\"steps\">" +
+      "<b>Working</b>" +
+      steps + "<br>" +
+      split +
+    "</div>";
+}
+
+function toggleFaq(button){
+
+  const faq = button.parentElement;
+  const isOpen = faq.classList.contains("open");
+
+  document.querySelectorAll(".faq").forEach(item => {
+    item.classList.remove("open");
+    const symbol = item.querySelector("button span:last-child");
+    if(symbol){ symbol.textContent = "+"; }
+  });
+
+  if(!isOpen){
+    faq.classList.add("open");
+    const symbol = button.querySelector("span:last-child");
+    if(symbol){ symbol.textContent = "−"; }
+  }
 }
 
 </script>
